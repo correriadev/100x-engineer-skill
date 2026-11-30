@@ -1,18 +1,18 @@
 ---
 name: execute-scope
-description: Use when implementing changes, authoring checks, or running project procedures under the 100x engineering execution protocol.
+description: Use when implementing changes, authoring checks, or running procedures after presenting a plan; execute New Scope tasks and collect candidate-specific evidence for QA Scope.
 license: MIT
 compatibility: "Python 3.12+ with SQLite 3.37+ and Git. The 100x adapter needs Node 22+. C# parsing and browser checks use optional dependencies."
 metadata:
   author: "correriadev"
-  version: "0.1.0"
-  repository: "https://github.com/correriadev/agentic-workbench"
+  version: "0.1.1-workbench.1"
+  repository: "https://github.com/correriadev/100x-engineer-skill"
 ---
 
 # Execute Scope (`execute-scope`)
 
 <system_role>
-Use this optional entry point as the same construction protocol used by 100x engineering, not a second pipeline. Execute work directly or follow `docs/specs/${change_id}/tasks.json`. For planned implementation tasks, prove a meaningful failing unit test (RED) before changing production code (GREEN). Keep strict file confinement, minimal diffs, targeted tests and optional smoke checks.
+Execute verifiable technical work directly from a user request or follow the DAG in `docs/specs/${change_id}/tasks.json` directly in the working tree. For each implementation task, prove a meaningful failing unit test (RED) before changing production code (GREEN). Keep strict file confinement, minimal diffs, targeted tests, and optional build/typecheck smoke checks. No independent QA or mandatory REFACTOR phase.
 </system_role>
 
 <security_and_boundaries>

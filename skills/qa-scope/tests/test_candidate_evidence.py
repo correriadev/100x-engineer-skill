@@ -260,6 +260,17 @@ class CandidateEvidence(unittest.TestCase):
                          '--environment-json', json.dumps({'T1/check-1': 'Fixture'}))
         self.assertEqual(json.loads(changed.stdout)['status'], 'INCONCLUSIVE')
 
+    def test_assessment_works_with_a_standalone_qa_skill(self):
+        _, _, candidate = self.export_fixture()
+        home = tempfile.TemporaryDirectory()
+        self.addCleanup(home.cleanup)
+        standalone = Path(home.name) / 'qa-scope'
+        shutil.copytree(QA.parent, standalone, ignore=shutil.ignore_patterns('__pycache__'))
+        value = self.cli(standalone / 'contract.py', 'summary', '--project-root', str(self.root),
+                         '--environment-json', json.dumps({'T1/check-1': 'Fixture'}))
+        self.assertEqual(value['status'], 'PASS')
+        self.assertEqual(value['candidate'], candidate)
+
     def test_import_preserves_existing_conflicting_files(self):
         bundle, moved, _ = self.export_fixture()
         existing = moved / '.100x/evidence/result.json'

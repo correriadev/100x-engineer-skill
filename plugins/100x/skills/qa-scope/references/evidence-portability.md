@@ -1,5 +1,9 @@
 # Evidence identity and portability
 
+The examples use the 100x adapter. The standalone QA skill exposes the same
+operations through its bundled `contract.py`, with the change folder as the
+first argument.
+
 Candidate IDs use `sha256:v2:` and logical project roots, so moving an unchanged
 checkout does not change its identity. Earlier candidate identities remain
 historical; rerun the relevant checks and reassess under v2 rather than claiming

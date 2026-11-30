@@ -5,8 +5,8 @@ license: MIT
 compatibility: "Python 3.12+ with SQLite 3.37+ and Git. The 100x adapter needs Node 22+. C# parsing and browser checks use optional dependencies."
 metadata:
   author: "correriadev"
-  version: "0.1.0"
-  repository: "https://github.com/correriadev/agentic-workbench"
+  version: "0.1.1-workbench.1"
+  repository: "https://github.com/correriadev/100x-engineer-skill"
 ---
 
 # Project Mapper
@@ -38,7 +38,7 @@ with current sources before changing code or making claims about the checkout.
 
 **Optional JSON export.** Use `100x workbench mapper . export --output map.json` for a copy of the published SQLite graph; add `--dimension NAME` for a one-hop dimension selection. See [export](references/workflow.md#json-export).
 
-**Semantic worker dispatch.** User instructions and host capabilities take precedence. Use subagents only when allowed; otherwise investigate locally. Respect explicit user model settings and choose only available host capabilities. If the configured model or parameter is unavailable, use a permitted available alternative and report the requested and actual configuration, or state that the actual configuration is unknown. Do not claim an unobserved model was used. The supervisor retains planning, reconciliation and acceptance responsibility.
+**Semantic worker dispatch.** User instructions and host capabilities take precedence over the provider default below. Use subagents only when allowed; otherwise investigate locally. If the configured model or parameter is unavailable, use a permitted available alternative and report the requested and actual configuration, or state that the actual configuration is unknown. Do not claim an unobserved model was used. The supervisor retains planning, reconciliation and acceptance responsibility. When using this canonical skill directly and the provider policy marker below has not been rendered, use the host's allowed native dispatch and available model selection; report the actual configuration when known.
 
 See [worker guidance](references/worker.md) when investigating a unit.
 

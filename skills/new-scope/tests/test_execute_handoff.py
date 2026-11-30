@@ -258,7 +258,11 @@ class ScopeHandoff(unittest.TestCase):
         home = tempfile.TemporaryDirectory()
         self.addCleanup(home.cleanup)
         env = {**os.environ, 'X100_HOME': home.name, 'HOME': home.name, 'USERPROFILE': home.name}
-        cli = Path(__file__).resolve().parents[3] / 'bin/100x.mjs'
+        repo = Path(__file__).resolve().parents[3]
+        choices = [repo / 'bin/100x.mjs', repo / 'components/100x/bin/100x.mjs']
+        cli = next((path for path in choices if path.is_file()), None)
+        if cli is None:
+            self.skipTest('The optional 100x integration is not installed')
         def x100(*args, ok=True):
             result = subprocess.run(['node', str(cli), *args], cwd=self.root, env=env, capture_output=True, text=True)
             self.assertEqual(result.returncode == 0, ok, result.stderr or result.stdout)
@@ -312,6 +316,11 @@ class ScopeHandoff(unittest.TestCase):
         self.assertEqual(transported['status'], 'PASS')
         self.assertEqual(transported['candidate'], candidate)
         self.assertEqual(copied(EXECUTOR, 'preflight', 'T1')['effective_project_path'], str(relocated))
+        standalone = Path(delivery.name) / 'standalone'
+        for source in (PLANNER.parent, EXECUTOR.parent):
+            shutil.copytree(source, standalone / source.name, ignore=shutil.ignore_patterns('__pycache__'))
+        self.assertTrue(copied(standalone / 'new-scope/contract.py', 'validate')['ready'])
+        self.assertEqual(copied(standalone / 'execute-scope/contract.py', 'preflight', 'T1')['effective_project_path'], str(relocated))
         offline = self.root.with_name(self.root.name + '-offline')
         self.root.rename(offline)
         try:
