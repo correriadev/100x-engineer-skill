@@ -110,7 +110,8 @@ test('the skills of this repo carry the stamp, fit the spec, and say what they n
   const pkg = JSON.parse(fs.readFileSync(path.join(ROOT, 'package.json'), 'utf8'));
   const slug = /github\.com\/([^/]+\/[^/.]+)/.exec(pkg.repository.url)[1];
   const readme = fs.readFileSync(path.join(ROOT, 'README.md'), 'utf8');
-  assert.ok(readme.includes(`npx skills add ${slug}`), 'the README install line names the repository package.json names');
+  assert.ok(readme.includes(`https://github.com/${slug}`), 'the README names the fork');
+  assert.ok(readme.includes('from-this-fork'), 'the README links the fork installation');
   assert.ok(readme.includes(`img.shields.io/github/stars/${slug}`), 'the stars badge names it too');
 });
 

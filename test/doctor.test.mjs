@@ -1,4 +1,5 @@
 import assert from 'node:assert/strict';
+import { spawnSync } from 'node:child_process';
 import fs from 'node:fs';
 import path from 'node:path';
 import test from 'node:test';
@@ -29,7 +30,7 @@ test('the version a bug report can name is the package number and the commit the
   const line = cli(['version']).out.trim();
   const number = version.replaceAll('.', '\\.');
   // A throwaway copy of the tree, as the planted-bug script makes, has no .git, and then the number stands alone.
-  if (fs.existsSync(path.join(ROOT, '.git'))) assert.match(line, new RegExp(`^${number} \\(commit [0-9a-f]{7,}(, with uncommitted changes)?\\)$`), 'a git checkout names its commit');
+  if (spawnSync('git', ['-C', ROOT, 'rev-parse', '--show-toplevel']).status === 0) assert.match(line, new RegExp(`^${number} \\(commit [0-9a-f]{7,}(, with uncommitted changes)?\\)$`), 'a git checkout names its commit');
   else assert.equal(line, version, 'a copy with no git history says the number only');
   const box = sandbox();
   const check = JSON.parse(cli(['doctor', '--json'], { cwd: box.project, env: box.env }).out).find((c) => c.name === '100x');

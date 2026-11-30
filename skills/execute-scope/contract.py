@@ -3,10 +3,9 @@
 import argparse
 from contextlib import contextmanager
 import hashlib
-import importlib.util
 import json
 import os
-from pathlib import Path, PurePosixPath
+from pathlib import Path, PurePosixPath, PureWindowsPath
 import stat
 import subprocess
 import sys
@@ -319,11 +318,23 @@ def effective_task(folder, task):
     marker = root / '.100x/evidence-root-maps' / (folder.name + '.json')
     if not marker.exists() and not marker.is_symlink():
         return task
-    helper = Path(__file__).resolve().parents[1] / 'qa-scope' / 'portable_evidence.py'
-    spec = importlib.util.spec_from_file_location('portable_evidence', helper)
-    module = importlib.util.module_from_spec(spec)
-    spec.loader.exec_module(module)
-    roots, _ = module.load_state(root, folder)
+    if any(path.is_symlink() for path in (root / '.100x', marker.parent, marker)):
+        raise ValueError('Portable evidence mapping traverses a symlink')
+    state = json.loads(marker.read_text(encoding='utf-8'))
+    if (not isinstance(state, dict) or state.get('version') != 1 or state.get('change_id') != folder.name
+            or not isinstance(state.get('roots'), dict) or not isinstance(state.get('snapshots'), dict)):
+        raise ValueError('Portable evidence mapping is invalid')
+    roots = state['roots']
+    for original, current in roots.items():
+        if (not isinstance(original, str) or not (PurePosixPath(original).is_absolute() or PureWindowsPath(original).is_absolute())
+                or not isinstance(current, str) or not Path(current).is_absolute()
+                or Path(current).is_symlink() or not Path(current).is_dir()):
+            raise ValueError('Imported project root is unavailable or unsafe')
+    if len({Path(path).resolve() for path in roots.values()}) != len(roots):
+        raise ValueError('Imported project roots must be distinct')
+    for key, value in state['snapshots'].items():
+        if not isinstance(key, str) or not isinstance(value, str) or not re.fullmatch(r'[0-9a-f]{64}', value):
+            raise ValueError('Portable artifact mapping is invalid')
     current = roots.get(task['project_path'], task['project_path'])
     return {**task, 'project_path': current}
 

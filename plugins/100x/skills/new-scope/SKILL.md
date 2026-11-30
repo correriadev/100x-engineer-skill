@@ -1,12 +1,12 @@
 ---
 name: new-scope
-description: Use when planning a feature or fix, building or revising a specification, mapping unit-first RED/GREEN work, or querying implementation gaps in a New Scope SQLite graph.
+description: Use when building or revising an engineering specification from intent and repository evidence, mapping unit-first RED/GREEN work, or querying implementation and verification gaps in a New Scope SQLite graph.
 license: MIT
 compatibility: "Python 3.12+ with SQLite 3.37+ and Git. The 100x adapter needs Node 22+. C# parsing and browser checks use optional dependencies."
 metadata:
   author: "correriadev"
-  version: "0.1.0"
-  repository: "https://github.com/correriadev/agentic-workbench"
+  version: "0.1.1-workbench.1"
+  repository: "https://github.com/correriadev/100x-engineer-skill"
 ---
 
 # New Scope
@@ -96,10 +96,6 @@ Use the graph directly to hand context to a coding agent.
 
 Read [Graph CLI](references/graph-cli.md) for the write format, queries and
 the optional version-bound Execute Scope handoff.
-
-For 100x engineering, plan the QA evidence obligations alongside this scope
-before construction, then publish the revision-bound task projection. QA
-assessment is part of the existing review, not a second planning or review run.
 
 ## Python runtime in this plugin
 

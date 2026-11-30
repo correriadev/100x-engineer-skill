@@ -3,7 +3,6 @@
 import argparse
 from contextlib import contextmanager
 import hashlib
-import importlib.util
 import json
 import os
 from pathlib import Path
@@ -678,12 +677,24 @@ def candidate_id(root, folder, document, mapping=None):
     return 'sha256:v2:' + result.hexdigest()
 
 
+def validate_task_contract(folder, document, scope, revision):
+    validate_blueprint(folder, document)
+    if (document["scope_revision"], document.get("qa_revision"), document["change_id"]) != (
+        scope, revision, folder.name
+    ):
+        raise ValueError("Task plan revision mismatch")
+    tasks = indexed(document["tasks"])
+    phases = validate_tasks(tasks)
+    blocked = indexed(document.get("blocked_tasks", []))
+    if blocked.keys() & tasks.keys():
+        raise ValueError("Executable and blocked task IDs must be disjoint")
+    return tasks, phases, blocked
+
+
 def executor_module():
-    script = Path(__file__).resolve().parents[1] / 'execute-scope' / 'contract.py'
-    spec = importlib.util.spec_from_file_location('execute_scope_contract', script)
-    module = importlib.util.module_from_spec(spec)
-    spec.loader.exec_module(module)
-    return module
+    # QA owns the equivalent contract validators so an installed QA skill can
+    # assess transported evidence without a sibling skill installation.
+    return sys.modules[__name__]
 
 
 def plan_revision(document, executor):

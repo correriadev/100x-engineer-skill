@@ -7,10 +7,22 @@
 
 # 100× ENGINEER SKILL
 
+<p align="center">
+  <img src="https://img.shields.io/badge/Upstar-%231_Trending_Agent_Skill-gold" alt="Upstar: #1 Trending Agent Skill" height="20">
+  <img src="https://img.shields.io/badge/Upstar-%231_Agent_Skill_%7C_Nov_2026-gold" alt="Upstar: #1 Agent Skill, November 2026" height="20">
+</p>
+
+<p align="center">
+  <picture>
+    <source media="(prefers-color-scheme: dark)" srcset="https://upstar.dev/badge/DeadInternetStudios/100x-engineer-skill/day/agent-skills-dark.svg">
+    <img src="https://upstar.dev/badge/DeadInternetStudios/100x-engineer-skill/day/agent-skills.svg" alt="Upstar: #1 Riser Of The Day in Agent skills, November 27, 2026" width="250" height="55">
+  </picture>
+</p>
+
 ### No more "almost works" agentic coding
 
-[![ci](https://github.com/DeadInternetStudios/100x-engineer-skill/actions/workflows/ci.yml/badge.svg?branch=main)](https://github.com/DeadInternetStudios/100x-engineer-skill/actions/workflows/ci.yml)
-[![release: 0.1.0](docs/img/badges/release.svg)](https://github.com/DeadInternetStudios/100x-engineer-skill/releases)
+[![ci](https://github.com/correriadev/100x-engineer-skill/actions/workflows/ci.yml/badge.svg?branch=main)](https://github.com/correriadev/100x-engineer-skill/actions/workflows/ci.yml)
+[![upstream release: 0.1.1](docs/img/badges/release.svg)](https://github.com/DeadInternetStudios/100x-engineer-skill/releases)
 [![node: ≥ 22](docs/img/badges/node.svg)](https://nodejs.org/)
 [![license: MIT](docs/img/badges/license.svg)](LICENSE)
 ![status: beta](docs/img/badges/status.svg)
@@ -344,24 +356,9 @@ You need Claude Code, Cursor or Codex, and Node.js 22 or newer.
 
 **1. Install the tool and the skills**
 
-Choose one:
-
-**npm**
-
-```bash
-npm install -g github:correriadev/100x-engineer-skill
-100x install
-```
-
-**skills.sh**
-
-```bash
-npm install -g github:correriadev/100x-engineer-skill
-npx skills add correriadev/100x-engineer-skill --skill '*' -g
-100x install
-```
-
-The `skills` tool copies the skills only, so the `100x` tool still comes from npm. `100x install` then sees the copies and leaves them alone. Update them with `npx skills update -g`.
+Follow [From this fork](docs/install.md#from-this-fork) to install the CLI,
+Project Mapper, New Scope, Execute Scope, and QA Scope from the same revision.
+Run `100x help workbench` for the bundled engineering commands.
 
 **2. Set up, in your agent**
 

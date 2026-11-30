@@ -1,20 +1,18 @@
 ---
 name: qa-scope
-description: Use when planning QA evidence obligations or assessing a candidate against a published contract as part of the 100x engineering workflow.
+description: Use when defining QA evidence obligations with plan, or judging candidate evidence against a published contract with check.
 license: MIT
 compatibility: "Python 3.12+ with SQLite 3.37+ and Git. The 100x adapter needs Node 22+. C# parsing and browser checks use optional dependencies."
 metadata:
   author: "correriadev"
-  version: "0.1.0"
-  repository: "https://github.com/correriadev/agentic-workbench"
+  version: "0.1.1-workbench.1"
+  repository: "https://github.com/correriadev/100x-engineer-skill"
 ---
 
 # QA Scope
 
-This optional entry point uses the same contract and assessment as the 100x
-engineering workflow. Plan obligations before construction and assess them in
-the existing review, not a second full review. Start assessment from the
-published revision. Route changed requirements back to planning.
+Invoke `plan` and `check` separately. Start `check` from the published
+contract revision. Route new requirements to a separate `plan` invocation.
 
 ## Mode plan
 
@@ -103,15 +101,14 @@ or missing, report INCONCLUSIVE with the reason and defer persistence until
 there is a valid contract to reference. A valid empty contract requires the
 explicit rationale documented in plan.
 
-For 100x engineering, use `candidate --project-root ROOT` before and after each
-check and in the assessment. `summary --project-root ROOT --environment-json
-'{"T1/check":"observed environment identity"}'` validates current contract,
+Use `candidate --project-root ROOT` before and after each check and in the
+assessment. `summary --project-root ROOT --environment-json
+'{"T1/check":"observed environment identity"}'` validates current contracts,
 candidate, local artifact hashes and caller-confirmed environment identities.
 It does not establish the actual environment or prove assertions: the reviewer
 must inspect those. Source symlinks cannot be fingerprinted by this adapter.
 Artifacts must be local files within the task project; save snapshots of remote
 evidence in `.100x/` with provenance and inspect them before assessment.
-
 For runtime bindings, relocation, prior identities and portable bundles, use
 [Evidence portability](references/evidence-portability.md).
 

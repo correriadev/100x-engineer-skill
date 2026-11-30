@@ -671,7 +671,7 @@ test('--pin copies the skill into the bake-off folder with a clean home and a co
   assert.equal(made.code, 0, made.err);
   const config = JSON.parse(fs.readFileSync(path.join(dir, 'bakeoff.json'), 'utf8'));
   assert.deepEqual(config.briefs.map((b) => b.id), ['lighthouse-idle', 'coffee-dashboard'], 'the first two of the shipped briefs');
-  if (fs.existsSync(path.join(ROOT, '.git'))) {
+  if (spawnSync('git', ['-C', ROOT, 'rev-parse', '--show-toplevel']).status === 0) {
     assert.match(config.pinned.snapshot.commit, /^[0-9a-f]{40}$/);
     assert.equal(typeof config.pinned.snapshot.dirty, 'boolean');
   } else assert.equal(config.pinned.snapshot, null, 'a copy of the repo with no git history says it has no commit to name');

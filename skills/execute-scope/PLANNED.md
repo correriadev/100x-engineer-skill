@@ -59,8 +59,8 @@ supported. Each implementation task defines:
 2. Read `<project_context>`, verify targeted unit runner command and optional build/typecheck `smoke_command`; reject unavailable/unsafe commands.
 3. Check mapped existing tests for preexisting failures and halt if found; missing-file errors for planned `[NEW]` tests do not count as RED.
 4. Snapshot working-tree files (paths, mtimes, optionally hashes) excluding `.git`, dependencies and caches to audit actual writes, not only builder claims.
-5. Apply the host and user dispatch policy in SKILL.md. If workers are unavailable,
-perform the same phase and supervisor audit locally.
+5. Resolve provider dispatch rules from skill sync; never guess missing placeholders:
+Use the provider dispatch policy supplied in SKILL.md.
 
 ### 1. RED: Test-first dispatch
 For `phase=red_pending`, mark `in_progress`, then dispatch a RED-only builder with task, context and mapped test paths/command. It inspects task-specific source and tests first, writes ONLY `unit_tests.files`, and runs the exact focused command from `project_path`.
