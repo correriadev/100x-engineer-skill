@@ -307,6 +307,17 @@ class CandidateEvidence(unittest.TestCase):
         self.assertIn('digest mismatch', result.stderr.lower())
         self.assertFalse((moved / '.100x/evidence-root-maps/check-candidate.json').exists())
 
+    def test_import_accepts_the_same_project_via_a_directory_alias(self):
+        bundle, moved, _ = self.export_fixture()
+        alias = moved.with_name('project-alias')
+        try:
+            alias.symlink_to(moved, target_is_directory=True)
+        except (OSError, NotImplementedError):
+            self.skipTest('The platform cannot create symlinks')
+        result = self.relocated_cli(alias, 'import-evidence', '--project-root', str(alias), '--bundle', str(bundle))
+        self.assertEqual(result.returncode, 0, result.stderr)
+        self.assertEqual((moved / '.100x/evidence/result.json').read_text(), '{"dispatch_count": 0}')
+
     def test_import_does_not_follow_an_evidence_directory_symlink(self):
         bundle, moved, _ = self.export_fixture()
         outside = moved.parent / 'outside'

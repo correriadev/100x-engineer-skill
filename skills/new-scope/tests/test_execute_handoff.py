@@ -321,12 +321,12 @@ class ScopeHandoff(unittest.TestCase):
                              json.dumps({'T1/check': 'local-fixture'}))
         self.assertEqual(transported['status'], 'PASS')
         self.assertEqual(transported['candidate'], candidate)
-        self.assertEqual(copied(EXECUTOR, 'preflight', 'T1')['effective_project_path'], str(relocated))
+        self.assertEqual(copied(EXECUTOR, 'preflight', 'T1')['effective_project_path'], str(relocated.resolve()))
         standalone = Path(delivery.name) / 'standalone'
         for source in (PLANNER.parent, EXECUTOR.parent):
             shutil.copytree(source, standalone / source.name, ignore=shutil.ignore_patterns('__pycache__'))
         self.assertTrue(copied(standalone / 'new-scope/contract.py', 'validate')['ready'])
-        self.assertEqual(copied(standalone / 'execute-scope/contract.py', 'preflight', 'T1')['effective_project_path'], str(relocated))
+        self.assertEqual(copied(standalone / 'execute-scope/contract.py', 'preflight', 'T1')['effective_project_path'], str(relocated.resolve()))
         offline = self.root.with_name(self.root.name + '-offline')
         self.root.rename(offline)
         try:
