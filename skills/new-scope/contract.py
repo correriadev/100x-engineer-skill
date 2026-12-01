@@ -373,10 +373,13 @@ def main():
     parser.add_argument("--excerpt", action="store_true", help="include the text of the selected source-ref lines")
     args = parser.parse_args()
     folder = args.folder.absolute()
+    invalid_folder = "Use a non-symlink docs/specs/<kebab-case-change-id> directory"
     if (folder.parent.name != "specs" or folder.parent.parent.name != "docs"
-            or not re.fullmatch(r"[a-z0-9]+(?:-[a-z0-9]+)*", folder.name)
-            or folder.resolve() != folder):
-        raise ValueError("Use a non-symlink docs/specs/<kebab-case-change-id> directory")
+            or not re.fullmatch(r"[a-z0-9]+(?:-[a-z0-9]+)*", folder.name)):
+        raise ValueError(invalid_folder)
+    folder = folder.parents[2].resolve().joinpath("docs", "specs", folder.name)
+    if folder.resolve() != folder:
+        raise ValueError(invalid_folder)
     operation = args.operation
     root_map = portable_roots(folder)
     if operation == "source-ref":
