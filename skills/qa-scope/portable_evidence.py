@@ -226,11 +226,15 @@ def local_roots(manifest, root, supplied):
 
 
 def import_evidence(folder, root, bundle, supplied, api):
-    root = root.resolve(strict=True)
+    requested_root = root.absolute()
+    root = requested_root.resolve(strict=True)
     folder = folder.absolute()
-    if not folder.is_relative_to(root) or not root.is_dir():
+    # Accept aliases in the requested root without following links below it.
+    base = requested_root if folder.is_relative_to(requested_root) else root
+    if not root.is_dir() or not folder.is_relative_to(base):
         raise ValueError('The change folder must be inside the project root')
-    folder = safe_target(root, folder.relative_to(root).as_posix())
+    change_path = folder.relative_to(base).as_posix()
+    folder = safe_target(root, change_path)
     with zipfile.ZipFile(bundle, 'r') as archive:
         names = archive.namelist()
         if len(names) != len(set(names)) or 'manifest.json' not in names:
@@ -240,7 +244,7 @@ def import_evidence(folder, root, bundle, supplied, api):
         manifest = json.loads(archive.read('manifest.json'))
         if (not isinstance(manifest, dict) or manifest.get('format') != FORMAT
                 or manifest.get('change_id') != folder.name
-                or relative_path(manifest.get('change_path')) != PurePosixPath(folder.relative_to(root).as_posix())
+                or relative_path(manifest.get('change_path')) != PurePosixPath(change_path)
                 or not isinstance(manifest.get('roots'), list) or not isinstance(manifest.get('contracts'), list)
                 or not isinstance(manifest.get('artifacts'), list)
                 or not isinstance(manifest.get('runtime_artifacts', []), list)):

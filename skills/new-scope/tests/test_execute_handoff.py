@@ -173,7 +173,13 @@ class ScopeHandoff(unittest.TestCase):
             ('R1', 'requires', 'O1'), ('O1', 'verified_by', 'S1')]])
         self.bp('apply', '--expect', '0', payload=self.plan)
         self.bp('render-scope')
-        scope = hashlib.sha256((self.folder / 'SCOPE.md').read_bytes()).hexdigest()
+        scope_path = self.folder / 'SCOPE.md'
+        canonical = scope_path.read_bytes()
+        self.assertNotIn(b'\r\n', canonical)
+        legacy = canonical.replace(b'\n', b'\r\n')
+        scope_path.write_bytes(legacy)
+        self.assertTrue(self.bp('inspect')['scope_current'])
+        scope = hashlib.sha256(legacy).hexdigest()
         qa = dict(change_id='example', scope_revision=scope, risk_coverage=[dict(risk_id='R1', obligation_ids=['QA-1'])],
                   obligations=[dict(id='QA-1', risk_ids=['R1'], acceptance_ids=['A1'], blocking=True,
                                     status='ready', pending_reason=None, failure_to_detect='Wrong result.',
@@ -315,12 +321,12 @@ class ScopeHandoff(unittest.TestCase):
                              json.dumps({'T1/check': 'local-fixture'}))
         self.assertEqual(transported['status'], 'PASS')
         self.assertEqual(transported['candidate'], candidate)
-        self.assertEqual(copied(EXECUTOR, 'preflight', 'T1')['effective_project_path'], str(relocated))
+        self.assertEqual(copied(EXECUTOR, 'preflight', 'T1')['effective_project_path'], str(relocated.resolve()))
         standalone = Path(delivery.name) / 'standalone'
         for source in (PLANNER.parent, EXECUTOR.parent):
             shutil.copytree(source, standalone / source.name, ignore=shutil.ignore_patterns('__pycache__'))
         self.assertTrue(copied(standalone / 'new-scope/contract.py', 'validate')['ready'])
-        self.assertEqual(copied(standalone / 'execute-scope/contract.py', 'preflight', 'T1')['effective_project_path'], str(relocated))
+        self.assertEqual(copied(standalone / 'execute-scope/contract.py', 'preflight', 'T1')['effective_project_path'], str(relocated.resolve()))
         offline = self.root.with_name(self.root.name + '-offline')
         self.root.rename(offline)
         try:

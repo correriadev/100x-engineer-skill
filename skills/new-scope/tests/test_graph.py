@@ -1,4 +1,5 @@
 """Offline CLI tests using a hypothetical scheduled boleto cancellation plan."""
+from contextlib import closing
 import hashlib
 import json
 from pathlib import Path
@@ -157,6 +158,22 @@ class GraphTests(unittest.TestCase):
             dict(request_id="changed-source", reason="Record initial evidence", sources=[record]), status=1))
         self.assertEqual(self.run_cli("inspect")["revision"], 0)
 
+    def test_scope_resolves_project_root_but_rejects_links_inside_it(self):
+        alias = self.root.with_name(self.root.name + "-alias")
+        original = self.folder
+        try:
+            alias.symlink_to(self.root, target_is_directory=True)
+        except (OSError, NotImplementedError):
+            self.skipTest("The platform cannot create symlinks")
+        self.addCleanup(alias.unlink)
+        self.folder = alias / original.relative_to(self.root)
+        self.assertEqual(self.run_cli("inspect")["change_id"], original.name)
+
+        internal = original.with_name("linked-scope")
+        internal.symlink_to(original, target_is_directory=True)
+        self.folder = internal
+        self.assertIn("non-symlink", self.run_cli("inspect", status=1))
+
     def test_artifacts_and_regeneration(self):
         self.apply()
         self.run_cli("render-scope")
@@ -253,7 +270,7 @@ class GraphTests(unittest.TestCase):
         self.assertEqual(self.run_cli("get", "A1")["content"], revised["content"])
         affected = {item["node"]["id"] for item in self.run_cli("impact", "A1")["links"]}
         self.assertTrue({"T1", "T2", "S1", "S2"} <= affected)
-        with sqlite3.connect(self.folder / "context.sqlite") as db:
+        with closing(sqlite3.connect(self.folder / "context.sqlite")) as db:
             change, = json.loads(db.execute("SELECT changes FROM history WHERE revision=2").fetchone()[0])
             self.assertEqual(change["before"]["content"], self.plan["nodes"][1]["content"])
 

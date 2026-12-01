@@ -151,7 +151,7 @@ def scoped_acceptance_ids(folder, scope_text):
             db.execute('PRAGMA trusted_schema=OFF')
             db.execute('BEGIN')
             meta = db.execute('SELECT change_id, revision FROM spec_meta').fetchone()
-            match = re.search(r'(?m)^Database revision: ([0-9]+)$', scope_text)
+            match = re.search(r'(?m)^Database revision: ([0-9]+)\r?$', scope_text)
             if not meta or meta[0] != folder.name or not match or meta[1] != int(match.group(1)):
                 raise ValueError('New Scope specification and scope revisions differ; render the current scope')
             active = {row[0] for row in db.execute(
