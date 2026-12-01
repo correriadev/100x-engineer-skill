@@ -1,0 +1,38 @@
+{
+  "$schema": "https://json.schemastore.org/codex-plugin.json",
+  "name": "100x-engineer-skill",
+  "version": "0.1.4",
+  "description": "Skills that plan the work before coding and verify it with tests and formal checks before calling it done, for Claude Code, Cursor and Codex.",
+  "author": {
+    "name": "DeadInternetStudios",
+    "url": "https://github.com/DeadInternetStudios"
+  },
+  "homepage": "https://github.com/DeadInternetStudios/100x-engineer-skill",
+  "repository": "https://github.com/DeadInternetStudios/100x-engineer-skill",
+  "license": "MIT",
+  "keywords": [
+    "skills",
+    "planning",
+    "verification",
+    "formal-verification",
+    "code-review",
+    "workflow"
+  ],
+  "skills": "./skills/",
+  "interface": {
+    "displayName": "100x Engineer Skill",
+    "shortDescription": "Plan-first skills that verify before calling it done.",
+    "longDescription": "A suite of skills for coding agents: plan the work first, keep state in files, and count work as done only after tests and formal checks on the stated model pass. The skills state their limits plainly; an optional free CLI adds a clock, screenshots, a second-model judge and reports.",
+    "developerName": "DeadInternetStudios",
+    "category": "Productivity",
+    "capabilities": [
+      "Read",
+      "Write"
+    ],
+    "defaultPrompt": [
+      "100x: build this brief into a finished, verified prototype",
+      "prove-it: check this change before I commit it"
+    ],
+    "websiteURL": "https://github.com/DeadInternetStudios/100x-engineer-skill"
+  }
+}

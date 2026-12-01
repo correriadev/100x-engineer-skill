@@ -1,0 +1,20 @@
+# CodeRabbit, https://docs.coderabbit.ai/reference/configuration. Every key here is in https://coderabbit.ai/integrations/schema.v2.json,
+# and test/trust-coderabbit.test.mjs checks that, because CodeRabbit ignores a key it does not know without saying so.
+# The `ci-green` job in .github/workflows/ci.yml waits for the `CodeRabbit` check through scripts/coderabbit-gate.mjs.
+language: en-US
+reviews:
+  profile: chill
+  # A review that stops on an error is a failed check, not a neutral one, so the gate cannot read an error as a pass.
+  fail_commit_status: true
+  high_level_summary: true
+  review_status: true
+  poem: false
+  # plugins/ is generated from skills/ by scripts/build-claude-plugin.mjs, and the test suite compares the two.
+  path_filters: ["!plugins/**"]
+  auto_review:
+    enabled: true
+    drafts: false
+    # The default pauses reviews after 5 reviewed commits, and a paused pull request gets no `CodeRabbit` check on its next push.
+    auto_pause_after_reviewed_commits: 0
+chat:
+  auto_reply: true

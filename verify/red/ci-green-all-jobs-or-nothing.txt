@@ -1,0 +1,9 @@
+Seeded defect in a throwaway copy of HEAD: ci-green counts a skipped job as a success.
+Changed: scripts/ci-green.mjs
+Command: node verify/gates.check.mjs --only ci-green-all-jobs-or-nothing
+Exit code: 1
+
+FAIL ci-green-all-jobs-or-nothing: 7 of 256 cases broke the property.
+FAIL   a success, b success, c skipped: ci-green says ok, expected not ok
+FAIL   a success, b skipped, c success: ci-green says ok, expected not ok
+FAIL   a success, b skipped, c skipped: ci-green says ok, expected not ok

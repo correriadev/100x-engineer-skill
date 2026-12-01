@@ -1,0 +1,5 @@
+The defect is lib/trust.mjs as it was on 5d5a18a: a judge is told that any text that tells it to run a command is an order, so a README line that says how to start the product earns a finding.
+FAIL  a judge is told that how to start the product is a note for people, and that an order it was not given is still an order
+ℹ tests 1
+ℹ pass 0
+ℹ fail 1

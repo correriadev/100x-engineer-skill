@@ -1,0 +1,2 @@
+Seeded defect in a throwaway copy of HEAD: the check is the old loose one again: the tag named anywhere in the first 16 KB opens the file.
+FAIL refuses. 6880 of 8800 files whose first element is not named svg opened: 1920 of 8800. f1.svg is not an SVG: its root element is not named svg; f10.svg is not an SVG: its root element is not named svg; f1000.svg is not an SVG: its ro

@@ -1,9 +1,11 @@
+import assert from 'node:assert/strict';
 import { spawnSync } from 'node:child_process';
 import fs from 'node:fs';
 import os from 'node:os';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { makeLink } from '../lib/links.mjs';
+import { shellWord } from '../lib/paths.mjs';
 import { findSh } from '../lib/proc.mjs';
 import { browserCacheDir, resolvePlaywright } from '../lib/playwright.mjs';
 
@@ -19,7 +21,8 @@ export const BIN = path.join(ROOT, 'bin', '100x.mjs');
 export const browserSkip = process.env.X100_FAST ? 'the fast lane leaves out tests that drive a browser' : resolvePlaywright() ? false : 'Playwright is not resolvable here. Run `100x browsers`.';
 
 export function sandbox() {
-  const dir = fs.mkdtempSync(path.join(fs.realpathSync(os.tmpdir()), '100x-test-'));
+  // The native real path, so that a temp folder is named the long way on Windows (runneradmin, not RUNNER~1) and every path the code prints agrees with the ones the test builds.
+  const dir = fs.mkdtempSync(path.join(fs.realpathSync.native(os.tmpdir()), '100x-test-'));
   const home = path.join(dir, 'home');
   const project = path.join(dir, 'project');
   fs.mkdirSync(home, { recursive: true });
@@ -38,8 +41,9 @@ export function sandbox() {
 const HELPER_ENV = /^X100_(MODEL|PROVIDER|EFFORT|TASK|BRIEF|FINDINGS|ROOT|OPT_\w+)$/;
 const inherited = () => Object.fromEntries(Object.entries(process.env).filter(([name]) => !HELPER_ENV.test(name)));
 
-export function cli(args, { cwd = ROOT, env = {} } = {}) {
-  const result = spawnSync(process.execPath, [BIN, ...args], { cwd, env: { ...inherited(), ...env }, encoding: 'utf8' });
+// `bin` runs another copy of the CLI, such as the package as npx unpacks it.
+export function cli(args, { cwd = ROOT, env = {}, bin = BIN } = {}) {
+  const result = spawnSync(process.execPath, [bin, ...args], { cwd, env: { ...inherited(), ...env }, encoding: 'utf8' });
   return { code: result.status, out: result.stdout, err: result.stderr };
 }
 
@@ -65,6 +69,18 @@ export const noFileLinks = (() => {
 export const SH = findSh();
 // bash.exe sits beside sh.exe in Git for Windows. A bare "bash" on Windows can be the one that starts WSL.
 export const BASH = process.platform === 'win32' ? (SH ? path.join(path.dirname(SH), 'bash.exe') : 'bash') : 'bash';
+
+export function assertCommandEnters(page, root) {
+  const match = /<code data-command>([^<]+)<\/code>/.exec(page);
+  assert.ok(match, 'the page has a <code data-command> block');
+  const command = match[1].replaceAll('&amp;', '&').replaceAll('&#39;', "'").replaceAll('&quot;', '"').replaceAll('&lt;', '<').replaceAll('&gt;', '>');
+  assert.equal(command, `cd ${shellWord(root)} && pwd`);
+  if (process.platform !== 'win32') {
+    const ran = spawnSync(SH, ['-c', command], { encoding: 'utf8' });
+    assert.equal(ran.status, 0, ran.stderr);
+    assert.equal(ran.stdout.trim(), fs.realpathSync(root));
+  }
+}
 
 // A stand-in program that runs by its name from a PATH folder: a node script, and the launchers that start it. Returns the path that starts it
 // on this system, a .cmd on Windows (where the same folder also gets a script for sh, which looks a program up without an extension).

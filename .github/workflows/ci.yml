@@ -4,6 +4,19 @@ on:
   push:
     branches: [main]
   pull_request:
+    # ready_for_review is not in the default list. A draft is not reviewed by CodeRabbit, so its run skips that wait, and the run that
+    # counts has to start when the draft is marked ready.
+    types: [opened, synchronize, reopened, ready_for_review]
+
+# A newer push to a pull request makes the run of the older commit pointless, and CodeRabbit cancels its review of it anyway. A push to main
+# has its own group, so no run of main is ever cancelled.
+concurrency:
+  group: ci-${{ github.event.pull_request.number || github.sha }}
+  cancel-in-progress: true
+
+# The tests read the repository and write nothing to it.
+permissions:
+  contents: read
 
 jobs:
   test:
@@ -22,11 +35,13 @@ jobs:
             node: 22
     steps:
       - run: git config --global core.autocrlf false
-      - uses: actions/checkout@v4
-      - uses: actions/setup-node@v4
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4.4.0
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020 # v4
         with:
           node-version: ${{ matrix.node }}
-      - uses: actions/setup-python@v5
+      - uses: actions/setup-python@a26af69be951a213d495a4c3e4e4022e16d87065 # v5
         with:
           python-version: '3.12'
       # The fast lane leaves out the tests that drive a real browser. Run `npm test` on a machine with Playwright for those.
@@ -42,3 +57,82 @@ jobs:
       - run: node scripts/check-distribution.mjs
       # The README diagrams are drawn by code. A change to the code or the sample run that is not redrawn fails here.
       - run: node scripts/readme-diagrams.mjs && git diff --exit-code docs/img/diagrams
+
+  # Text of the skills against a short list of findings that scanners have reported before. A guard, not a scanner.
+  skill-lint:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4.4.0
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020 # v4
+        with:
+          node-version: 22
+      - run: node scripts/skill-lint.mjs
+
+  # OpenSSF Scorecard in local mode on a clean export of the commit. Scorecard's own action refuses to publish from a pull request, so
+  # the published result is judged by the audit-status workflow instead. The floors are in .github/scorecard-policy.json.
+  scorecard:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4.4.0
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020 # v4
+        with:
+          node-version: 22
+      # Pinned by version and SHA-256, the value in scorecard_checksums.txt of the v5.7.0 release. The chain stops on a mismatch.
+      - name: Install Scorecard 5.7.0
+        run: |
+          mkdir -p "$RUNNER_TEMP/scorecard"
+          cd "$RUNNER_TEMP/scorecard"
+          curl --proto '=https' --tlsv1.2 -fsSLO https://github.com/ossf/scorecard/releases/download/v5.7.0/scorecard_5.7.0_linux_amd64.tar.gz
+          echo "3b08ec0a8681806c3e744ec9210742a502c7d66f06f25523b70f7128738235d3  scorecard_5.7.0_linux_amd64.tar.gz" | sha256sum -c -
+          tar -xzf scorecard_5.7.0_linux_amd64.tar.gz scorecard
+          echo "SCORECARD_BIN=$RUNNER_TEMP/scorecard/scorecard" >> "$GITHUB_ENV"
+      - run: node scripts/scorecard-gate.mjs --mode local
+
+  # The official repository runs CodeRabbit on ready pull requests. Forks can opt in after installing the app.
+  coderabbit:
+    runs-on: ubuntu-latest
+    timeout-minutes: 25
+    permissions:
+      contents: read
+      checks: read
+      pull-requests: read
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4.4.0
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020 # v4
+        with:
+          node-version: 22
+      - name: Report CodeRabbit availability
+        if: github.repository != 'DeadInternetStudios/100x-engineer-skill' && vars.CODERABBIT_ENABLED != 'true'
+        run: echo "::notice title=CodeRabbit::SKIPPED. The fork has not enabled the CodeRabbit check."
+      - name: Check CodeRabbit review
+        if: github.repository == 'DeadInternetStudios/100x-engineer-skill' || vars.CODERABBIT_ENABLED == 'true'
+        run: node scripts/coderabbit-gate.mjs --sha "$HEAD_SHA" --pr "$PR_NUMBER"
+        env:
+          GITHUB_TOKEN: ${{ github.token }}
+          HEAD_SHA: ${{ github.event.pull_request.head.sha }}
+          PR_NUMBER: ${{ github.event.pull_request.number }}
+          PR_DRAFT: ${{ github.event.pull_request.draft }}
+
+  # The one check to require in branch protection. It fails when any job it waits for failed, was cancelled or was skipped.
+  ci-green:
+    if: always()
+    needs: [test, skill-lint, scorecard, coderabbit]
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    permissions:
+      contents: read
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4.4.0
+        with:
+          persist-credentials: false
+      - run: node scripts/ci-green.mjs --expect test,skill-lint,scorecard,coderabbit
+        env:
+          NEEDS: ${{ toJSON(needs) }}

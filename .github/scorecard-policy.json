@@ -1,0 +1,31 @@
+{
+  "repo": "DeadInternetStudios/100x-engineer-skill",
+  "remote": {
+    "minOverall": 6,
+    "checks": {
+      "Binary-Artifacts": 10,
+      "CI-Tests": 10,
+      "Dangerous-Workflow": 10,
+      "Dependency-Update-Tool": 10,
+      "License": 10,
+      "Pinned-Dependencies": 10,
+      "SAST": 10,
+      "Security-Policy": 10,
+      "Token-Permissions": 10,
+      "Vulnerabilities": 10
+    }
+  },
+  "local": {
+    "minOverall": 8,
+    "checks": {
+      "Binary-Artifacts": 10,
+      "Dangerous-Workflow": 10,
+      "Dependency-Update-Tool": 10,
+      "License": 9,
+      "Pinned-Dependencies": 10,
+      "Security-Policy": 10,
+      "Token-Permissions": 10,
+      "Vulnerabilities": 10
+    }
+  }
+}

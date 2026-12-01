@@ -2,10 +2,10 @@
 name: 100x-bakeoff
 description: "Use for /100x-bakeoff, or when the owner asks whether 100x makes better prototypes than the same agent without it: 'does 100x help', 'run the bake-off', 'compare with and without the skill'. Runs a blind skill-off against skill-on comparison from the protocol and answers with one honest paragraph and a number. It tests the skill and builds no prototype. A project's own review is 100x-judge."
 license: MIT
-compatibility: "Needs the 100x command line tool on PATH (Node 22 or newer, and git) and the other skills of the 100x suite that this one names. Install the tool as the repository README says. Browser checks use Playwright, which `100x browsers` installs."
+compatibility: "Needs the 100x command line tool on PATH (Node 22 or newer, and git) and the other skills of the 100x suite that this one names. The owner installs the tool from the intended fork revision using docs/install.md, and the agent installs nothing. Browser checks use Playwright, which `100x browsers` installs."
 metadata:
   author: "correriadev"
-  version: "0.1.1-workbench.1"
+  version: "0.1.4-workbench.1"
   repository: "https://github.com/correriadev/100x-engineer-skill"
 ---
 

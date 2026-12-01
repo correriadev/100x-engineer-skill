@@ -58,6 +58,6 @@ test('the release badge is identified as the original upstream release', () => {
   const readme = fs.readFileSync(path.join(ROOT, 'README.md'), 'utf8');
   assert.ok(readme.includes('docs/img/badges/release.svg'), 'the README shows the release badge');
   const svg = fs.readFileSync(path.join(ROOT, 'docs/img/badges/release.svg'), 'utf8');
-  assert.ok(readme.includes('upstream release: 0.1.1'));
-  assert.ok(svg.includes('aria-label="release: 0.1.1"'));
+  assert.ok(readme.includes('upstream release: 0.1.4'));
+  assert.ok(svg.includes('aria-label="release: 0.1.4"'));
 });

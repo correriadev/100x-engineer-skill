@@ -18,6 +18,14 @@ test('npm install -g from the repository carries what the tool reads at run time
   assert.ok(fs.statSync(path.join(ROOT, pkg.bin['100x'])).isFile());
 });
 
+// The release file is named for the package (scripts/release-pin.mjs refuses any other name) and stays private, so that nothing is published to npm by accident.
+test('the package is the one the release file is named for, with one command and the Node it needs', () => {
+  assert.equal(pkg.name, '100x-engineer-skill');
+  assert.equal(pkg.private, true, 'a release is a file on GitHub, not a package on npm');
+  assert.deepEqual(Object.keys(pkg.bin), ['100x']);
+  assert.ok(pkg.version && pkg.engines.node, 'the package has a version and says which Node it needs');
+});
+
 test('package.json says where the repository is, which is what the skills and the README name', () => {
   assert.match(pkg.repository.url, /^git\+https:\/\/github\.com\/[^/]+\/[^/]+\.git$/);
   assert.equal(pkg.homepage, `${pkg.repository.url.replace(/^git\+/, '').replace(/\.git$/, '')}#readme`);

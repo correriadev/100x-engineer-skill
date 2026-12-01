@@ -75,4 +75,5 @@ The `100x` tool has no analytics and no server of its own.
 
 - Docs and source: [Agentic Workbench](https://github.com/correriadev/agentic-workbench)
 - Bugs and questions: [open an issue](https://github.com/correriadev/agentic-workbench/issues/new)
+- Security: [how to report a problem, and what the tool touches on your machine](https://github.com/correriadev/100x-engineer-skill/blob/main/SECURITY.md)
 - License: MIT. Parts adapt [pstack](https://github.com/cursor/plugins/tree/main/pstack), also MIT. See `NOTICE.md`.

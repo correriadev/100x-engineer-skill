@@ -1,0 +1,8 @@
+Seeded defect in a throwaway copy of HEAD: record no longer writes the end it was given.
+FAIL record. mode schedule, clock none, night open: endsAt is null, the rule says 2026-11-30T03:00:00.000Z
+FAIL record. mode schedule, clock running, night none: endsAt is null, the rule says 2026-11-30T00:00:00.000Z
+FAIL record. mode schedule, clock running, night open: endsAt is null, the rule says 2026-11-30T00:00:00.000Z
+FAIL record. mode schedule, clock running, night ended: endsAt is null, the rule says 2026-11-30T00:00:00.000Z
+FAIL record. mode schedule, clock running, night past: endsAt is null, the rule says 2026-11-30T00:00:00.000Z
+FAIL record. mode schedule, clock running, night unreadable: endsAt is null, the rule says 2026-11-30T00:00:00.000Z
+FAIL record. mode schedule, clock passed, night open: endsAt is null, the rule says 2026-11-30T03:00:00.000Z

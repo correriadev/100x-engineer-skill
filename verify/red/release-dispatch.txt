@@ -1,0 +1,5 @@
+The defect is .github/workflows/release.yml as it was on 5d5a18a: the publish job and the checksum check look at the ref type only, so a run started by hand on a tag publishes.
+FAIL  the release workflow builds in one job with read access, and publishes and attests in another
+ℹ tests 1
+ℹ pass 0
+ℹ fail 1

@@ -1,0 +1,6 @@
+FAIL  findings. 1 findings ["heading none none where first"] with a Notes heading: F1 where is "stray note", wanted undefined
+FAIL  findings. 1 findings ["heading none none where first"] with a Notes heading: F1 evidence is "stray note", wanted undefined
+FAIL  findings. 1 findings ["bullet none none where first"] with a Notes heading: F1 where is "stray note", wanted undefined
+FAIL  findings. 1 findings ["bullet none none where first"] with a Notes heading: F1 evidence is "stray note", wanted undefined
+FAIL  findings. 1 findings ["heading none none evidence first"] with a Notes heading: F1 where is "stray note", wanted undefined
+FAIL  findings. 33819 more cases

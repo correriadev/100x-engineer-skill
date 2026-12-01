@@ -1,0 +1,3 @@
+Seeded defect in a throwaway copy of HEAD: an unterminated processing instruction no longer ends the scan, so the loop never advances.
+FAIL hostile. comments that never end: no answer in 10 s or a crash (exit null, 10079 ms)
+FAIL hostile. processing instructions: no answer in 10 s or a crash (exit null, 10077 ms)

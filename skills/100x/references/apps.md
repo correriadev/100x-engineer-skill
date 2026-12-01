@@ -11,10 +11,11 @@
 | Claude Code, as the plugin | `/100x-engineer:100x` | the plugin's own folder, which Claude Code keeps | the same skills as a copy, not run by the author yet |
 | Codex | `$100x` | `~/.codex/skills` or `~/.agents/skills` | folder from its docs, untested here |
 | opencode | name it in words | `~/.config/opencode/skills` | folder from its docs, untested here |
+| Pi | `/skill:100x` | `~/.agents/skills` or `~/.pi/agent/skills` | folder from its docs, untested here |
 
-The call is the skill's name, so the modes are called the same way: `/100x-status` in Cursor and Claude Code, `$100x-status` in Codex. In opencode, name the skill in words.
+The call is the skill's name, so the modes are called the same way: `/100x-status` in Cursor and Claude Code, `$100x-status` in Codex, `/skill:100x-status` in Pi. In opencode, name the skill in words.
 
-`100x install --also claude,codex,opencode,cursor` links the skills into the extra folders. A skill folder an app does not read is harmless.
+`100x install --also claude,codex,opencode,pi,cursor` links the skills into the extra folders, and `--also-dir <folder>` into any other folder an app reads. A skill folder an app does not read is harmless. Cursor and Pi read `~/.agents/skills`, which every install writes, so their own folder is for an install that skips it; with both folders linked, Pi lists each skill twice.
 
 ## In Cursor every helper starts through the SDK
 
@@ -38,6 +39,8 @@ Either way the log holds the start and the task id, so a resumed thread knows on
 
 - Cursor. `100x helper models`. The effort and the context window are parameters of the model, set with `--effort` and `--context`.
 - Claude Code. No list command. `--model` takes an alias such as `opus`, `sonnet` or a full model name, and `--effort` takes `low`, `medium`, `high`, `xhigh` or `max`.
+- Pi. `pi --list-models` lists the ids as `provider/model`, which `--model` takes with an optional `:<level>` suffix, and `--thinking` takes `off`, `minimal`, `low`, `medium`, `high`, `xhigh` or `max`. An OpenCode Go subscription is the provider `opencode-go` here, so its ids read `opencode-go/kimi-k3.1-pro`. `--model` takes that id on most providers; a gateway such as `litellm` is refused it and takes `--provider <instance> --model <id>` instead.
+- opencode. `opencode models` lists the ids as `provider/model`, and `opencode run -m` takes one with an optional `#variant`. An OpenCode Go subscription is the provider `opencode-go`, added once with `/connect`, so its ids read `opencode-go/kimi-k3.1-pro`.
 - Any other app. Use its own model menu or list command. With neither, ask the owner for the names.
 
 ## The judge as a command
@@ -48,9 +51,9 @@ Write the command and the model together. `100x config set review.command '<comm
 
 ### claude
 
-Flags read from `claude --help`, and run against `claude` 2.1.332 with `--setting-sources project`. It wrote a file under `.100x/` and refused one outside it. It ran 8 commands the rule names (`git status`, `git diff`, `git log`, `npm test`, `npm run build`, `100x text lint`, `100x shots`) and refused 8 it does not (`git push`, `git commit`, `100x doctor`, `100x install`, `100x browsers`, `npm run deploy`, `npm run build-and-ship`, `rm -rf`). A hook in the owner's own settings that rewrites shell commands can make a command miss its rule, and then the judge is refused it. No review has come back yet. The task goes before `--allowedTools`, which takes every word after it as a tool. With `--setting-sources project`, `Edit(path)` rules limit where its file tools write. The rule names the two `100x` tools the judge's task offers, `shots` and `text lint`, and nothing else of `100x`: `install`, `browsers`, `helper` and `upstream` write outside the project or use the network, so they are refused. It allows `npm run` for `build` and `lint` only, because any other project script can deploy. The Bash commands the rule allows are not limited to `.100x/`. `git diff --output=<file>` writes where it is told, and `npm test` and the two scripts run the project's own code with the owner's permissions, which can write anywhere the owner can.
+Flags read from `claude --help`, and run against `claude` 2.1.332 with only the project's settings loaded for the test. It wrote a file under `.100x/` and refused one outside it. It ran 8 commands the rule names (`git status`, `git diff`, `git log`, `npm test`, `npm run build`, `100x text lint`, `100x shots`) and refused 8 it does not (`git push`, `git commit`, `100x doctor`, `100x install`, `100x browsers`, `npm run deploy`, `npm run build-and-ship`, `rm -rf`). A hook in the owner's own settings that rewrites shell commands can make a command miss its rule, and then the judge is refused it. No review has come back yet. The task goes before `--allowedTools`, which takes every word after it as a tool. `Edit(path)` rules limit where its file tools write. The rule names the two `100x` tools the judge's task offers, `shots` and `text lint`, and nothing else of `100x`: `install`, `browsers`, `helper` and `upstream` write outside the project or use the network, so they are refused. It allows `npm run` for `build` and `lint` only, because any other project script can deploy. The Bash commands the rule allows are not limited to `.100x/`. `git diff --output=<file>` writes where it is told, and `npm test` and the two scripts run the project's own code with the owner's permissions, which can write anywhere the owner can.
 
-The rules add approvals to the ones in the owner's own settings. They do not take any away. To keep the owner's user-level settings out of the judge, add `--setting-sources project` after the task. That also drops the owner's own hooks and deny rules for the judge, so add it only when the owner wants a judge with nothing but this rule. The project's own `.claude/settings.json` still loads, so the limits hold only when that file adds no allow rule broader than the listed commands.
+The rules add approvals to the ones in the owner's own settings. They do not take any away, and no template here asks the app to ignore the owner's settings: the owner's own hooks and deny rules stay in force for the judge. An allow rule in the owner's user-level settings or in the project's own `.claude/settings.json` that is broader than the listed commands widens the judge too, so the limits hold only when neither adds one. Narrowing the judge further is the owner's choice, made in their own settings, not a flag these templates add.
 
 ```sh
 claude -p "$X100_TASK" ${X100_MODEL:+--model "$X100_MODEL"} ${X100_EFFORT:+--effort "$X100_EFFORT"} --allowedTools "Read,Glob,Grep,Edit(.100x/**),Bash(100x shots *),Bash(100x text lint *),Bash(git status *),Bash(git diff *),Bash(git log *),Bash(npm test *),Bash(npm run build *),Bash(npm run lint *)"
@@ -90,11 +93,15 @@ Run this way it reads and answers, and stops at any tool that needs approval. Ad
 
 ### opencode
 
-From memory of its docs. Check `opencode run --help` first. The model is `provider/model`.
+From memory of its docs. Check `opencode run --help` first. The model is `provider/model`, and a subscription provider such as OpenCode Go adds its own prefix, `opencode-go/kimi-k3.1-pro`.
 
 ```sh
 opencode run ${X100_MODEL:+-m "$X100_MODEL"} "$X100_TASK"
 ```
+
+### pi
+
+No template here. Pi asks for no approval before a tool call and takes no allow rule for commands, so a judge started through it would run with the owner's permissions and could run any command. That breaks the rule above. Judge through one of the commands before this one, through the app's own subagent tool, or with `100x-solo`, whose stage 6 is a written challenge by this model. Pi's own `containerization.md` documents running Pi in a container; a judge there would need `100x` and Playwright in the image too, which this suite does not set up. Stock Pi has no subagent tool either, so a run that wants children goes without them.
 
 ## Choosing a judge on your own
 

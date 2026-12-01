@@ -1,0 +1,9 @@
+Seeded defect in a throwaway copy of HEAD: evaluate lists each skill and audit pair twice.
+Changed: scripts/audit-status.mjs
+Command: node verify/gates.check.mjs --only audit-evaluate-covers-every-pair-and-changes-nothing
+Exit code: 1
+
+FAIL audit-evaluate-covers-every-pair-and-changes-nothing: 12 of 8 cases broke the property.
+FAIL   1 skills: 6 rows, expected 3
+FAIL   1 skills: a skill and audit pair appears twice
+FAIL   1 skills: 6 rows, expected 3

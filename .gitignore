@@ -7,3 +7,4 @@ test/.tmp/
 *.log
 !test/fixtures/*.log
 docs/decisions.tsv
+verify/.cache/

@@ -1,0 +1,39 @@
+FAIL  version-names-its-own-commit. a copy of the package inside another git repository printed 0.1.0 (commit 47fe2c6, with uncommitted changes), the commit and the edits of the repository around it, and not the number alone
+Seeded defect in a throwaway state of the tree: lib/version.mjs as it was before 20b2047 (git rev-parse run in REPO_ROOT, which finds the repository above a copy that has no .git).
+Changed: lib/version.mjs
+Command: node --test --test-name-pattern="someone else" test/doctor.test.mjs
+Exit code: 1
+
+✖ a copy of the package inside someone else's git repository does not name that repository's commit (2211.833125ms)
+ℹ tests 1
+ℹ suites 0
+ℹ pass 0
+ℹ fail 1
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 3805.270125
+
+✖ failing tests:
+
+test at test/doctor.test.mjs:42:1
+✖ a copy of the package inside someone else's git repository does not name that repository's commit (2211.833125ms)
+  AssertionError [ERR_ASSERTION]: the number stands alone, and not the commit or the edits of the dotfiles
+  + actual - expected
+  
+  + '0.1.0 (commit 47fe2c6, with uncommitted changes)'
+  - '0.1.0'
+          ^
+  
+      at TestContext.<anonymous> (file:///Users/mac/Documents/GitHub/100x-engineer-skill/test/doctor.test.mjs:58:10)
+      at Test.runInAsyncScope (node:async_hooks:226:14)
+      at Test.run (node:internal/test_runner/test:1402:25)
+      at Test.start (node:internal/test_runner/test:1262:17)
+      at startSubtestAfterBootstrap (node:internal/test_runner/harness:387:17) {
+    generatedMessage: false,
+    code: 'ERR_ASSERTION',
+    actual: '0.1.0 (commit 47fe2c6, with uncommitted changes)',
+    expected: '0.1.0',
+    operator: 'strictEqual',
+    diff: 'simple'
+  }

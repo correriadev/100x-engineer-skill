@@ -7,7 +7,7 @@ import { PINS } from '../lib/pins.mjs';
 import { ROOT } from './helpers.mjs';
 
 const read = (rel) => fs.readFileSync(path.join(ROOT, rel), 'utf8');
-const version = '0.1.1'; // The preserved original upstream release, not this adapted package.
+const version = '0.1.4'; // The preserved original upstream release, not this adapted package.
 const FILE = `100x-engineer-skill-${version}.tgz`;
 const URL = `https://github.com/DeadInternetStudios/100x-engineer-skill/releases/download/v${version}/${FILE}`;
 const PLUGIN_README = `${PLUGIN_DIR}/README.md`;

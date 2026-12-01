@@ -1,0 +1,9 @@
+Seeded defect in a throwaway copy of HEAD: judge stops reading the title, so a skipped or rate-limited review counts as finished.
+Changed: scripts/coderabbit-gate.mjs
+Command: node verify/gates.check.mjs --only coderabbit-pass-needs-a-finished-review-by-the-app
+Exit code: 1
+
+FAIL coderabbit-pass-needs-a-finished-review-by-the-app: 8 of 3028 cases broke the property.
+FAIL   CodeRabbit/coderabbitai/completed/success/Review skipped with 0 reviews: judge says passed, expected not passed
+FAIL   CodeRabbit/coderabbitai/completed/success/Review skipped with 2 reviews: judge says passed, expected not passed
+FAIL   CodeRabbit/coderabbitai/completed/success/Review skipped with 1 reviews: judge says passed, expected not passed

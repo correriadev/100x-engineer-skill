@@ -1,0 +1,8 @@
+Seeded defect in a throwaway copy of HEAD: skill-lint stops matching --setting-sources.
+Changed: scripts/skill-lint.mjs
+Command: node verify/gates.check.mjs --only skill-lint-flags-each-planted-pattern-and-passes-its-control
+Exit code: 1
+
+FAIL skill-lint-flags-each-planted-pattern-and-passes-its-control: 2 of 44 cases broke the property.
+FAIL   setting-sources did not flag line 2 of "claude -p --setting-sources project"
+FAIL   setting-sources did not flag line 2 of "x --setting-sources=user"

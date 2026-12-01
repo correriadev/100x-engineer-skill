@@ -39,6 +39,26 @@ test('the version a bug report can name is the package number and the commit the
   box.cleanup();
 });
 
+test('a copy of the package inside someone else\'s git repository does not name that repository\'s commit', () => {
+  const box = sandbox();
+  const outer = path.join(box.dir, 'dotfiles');
+  const git = (...args) => spawnSync('git', ['-c', 'user.name=t', '-c', 'user.email=t@t', ...args], { cwd: outer, encoding: 'utf8' });
+  fs.mkdirSync(outer);
+  git('init', '-q');
+  git('commit', '-q', '--allow-empty', '-m', 'my dotfiles');
+  const { version, files } = JSON.parse(fs.readFileSync(path.join(ROOT, 'package.json'), 'utf8'));
+  const copy = path.join(outer, '.100x', 'pkg');
+  for (const entry of ['package.json', ...files]) {
+    if (!fs.existsSync(path.join(ROOT, entry))) continue;
+    fs.mkdirSync(path.dirname(path.join(copy, entry)), { recursive: true });
+    fs.cpSync(path.join(ROOT, entry), path.join(copy, entry), { recursive: true });
+  }
+  assert.match(git('rev-parse', '--short', 'HEAD').stdout.trim(), /^[0-9a-f]{7,}$/, 'the outer folder is a repository with a commit');
+  const line = cli(['version'], { cwd: outer, env: box.env, bin: path.join(copy, 'bin', '100x.mjs') }).out.trim();
+  assert.equal(line, version, 'the number stands alone, and not the commit or the edits of the dotfiles');
+  box.cleanup();
+});
+
 test('doctor tells the owner to call the 100x-setup skill, which exists, and not to run it as a command, when the judge command is missing', () => {
   const box = sandbox();
   cli(['config', 'set', 'review.command', 'no-such-judge-tool --print', '--global'], { cwd: box.project, env: box.env });

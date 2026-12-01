@@ -1,0 +1,19 @@
+Seeded defect in a throwaway copy of HEAD: headlineOf never says NOT VERIFIED, so a required audit that is pending reads as PASS.
+Changed: scripts/audit-status.mjs
+Command: node verify/gates.check.mjs --only audit-headline-pass-only-when-every-required-audit-passes
+Exit code: 1
+
+FAIL audit-headline-pass-only-when-every-required-audit-passes: 14 of 1000 cases broke the property.
+FAIL   required pass/pass/pending, another skill pass, early: ok true and headline "PASS", expected ok true and "NOT VERIFIED"
+FAIL   required pass/pass/pending, another skill warn, early: ok true and headline "PASS", expected ok true and "NOT VERIFIED"
+FAIL   required pass/pending/pass, another skill pass, early: ok true and headline "PASS", expected ok true and "NOT VERIFIED"
+
+
+The defect that the property attack found in the code as committed (a policy that requires a skill that is not in skills/ judged nothing and said OK), run with this check on that code:
+Command: node verify/gates.check.mjs --only audit-headline-pass-only-when-every-required-audit-passes
+
+FAIL audit-headline-pass-only-when-every-required-audit-passes: 5 of 1005 cases broke the property.
+FAIL   a required skill that is not in skills/: evaluate said ok, and the headline was "OK"
+FAIL   a required list that is a string: evaluate said ok, and the headline was "PASS"
+FAIL   a required list that is empty: evaluate said ok, and the headline was "OK"
+exit=1

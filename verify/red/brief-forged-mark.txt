@@ -1,0 +1,5 @@
+The defect is lib/review.mjs printing the Where line of an earlier finding with no prefix: a finding that quotes an end line starts a line with it, and the block has two end lines.
+FAIL  an earlier finding that quotes a mark line cannot close the block it sits in (33121.914459ms)
+ℹ tests 1
+ℹ pass 0
+ℹ fail 1

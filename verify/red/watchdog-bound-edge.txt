@@ -1,0 +1,5 @@
+The defect is lib/watchdog.mjs with the bound written as >= instead of >: an end exactly 7 days away is refused, so the edge is not where the sentence says it is.
+FAIL  the 7 day bound is exact: an end 7 days away is an end and one a millisecond further is not (5415.115167ms)
+ℹ tests 1
+ℹ pass 0
+ℹ fail 1

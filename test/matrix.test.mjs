@@ -318,6 +318,23 @@ test('steps reach named states and a failing step is reported instead of crashin
   box.cleanup();
 });
 
+test('the run saves how to reach its states, with the init script as a pointer and typed values left out', { skip }, () => {
+  const box = sandbox();
+  const seed = path.join(box.dir, 'seed.js');
+  fs.writeFileSync(seed, "localStorage.setItem('score', '1e300')");
+  const steps = JSON.stringify([{ fill: ['#nope', 'hunter2'] }, { shot: 'typed' }]);
+  const { json, out } = shots([fixture('steps.html'), '--viewports', '390x844@3', '--steps', steps, '--init-script', seed], box);
+  assert.deepEqual(json.recipe.steps, [{ fill: ['#nope', '<value not saved>'] }, { shot: 'typed' }]);
+  assert.equal(json.recipe.initScript.bytes, fs.statSync(seed).size);
+  assert.match(json.recipe.initScript.file, /seed\.js$/);
+  for (const file of ['matrix.json', 'matrix.md']) assert.doesNotMatch(fs.readFileSync(path.join(out, file), 'utf8'), /hunter2|localStorage\.setItem/, file);
+  assert.match(fs.readFileSync(path.join(out, 'matrix.md'), 'utf8'), /## How to reach these states[\s\S]*Init script: `[^`]*seed\.js`/);
+  const plain = shots([fixture('steps.html'), '--viewports', '390x844@3'], box);
+  assert.equal(plain.json.recipe, undefined, 'a run with no steps and no init script has no recipe');
+  assert.doesNotMatch(fs.readFileSync(path.join(plain.out, 'matrix.md'), 'utf8'), /How to reach these states/);
+  box.cleanup();
+});
+
 test('without the init script the same page reports its console error', { skip }, () => {
   const box = sandbox();
   const { json } = shots([fixture('steps.html'), '--viewports', '390x844@3'], box);
