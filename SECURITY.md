@@ -113,7 +113,7 @@ What an attestation proves: this file was built by this workflow from this commi
 
 ## Audit findings, and what changed
 
-The audit history and badges cover the official upstream 100x skills. The four Workbench engineering skills are maintained and tested in Agentic Workbench.
+The audit history and badges cover the official upstream 100x skills. Fork CI reports CodeRabbit as skipped unless the fork has installed the app and enabled the check with the `CODERABBIT_ENABLED` repository variable. The four Workbench engineering skills are maintained and tested in Agentic Workbench.
 
 On 2026-11-28 skills.sh published audits of the `100x` skill: Socket passed it, Gen Agent Trust Hub warned and Snyk failed it. What each finding named, and what is different now:
 

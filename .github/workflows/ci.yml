@@ -94,8 +94,7 @@ jobs:
           echo "SCORECARD_BIN=$RUNNER_TEMP/scorecard/scorecard" >> "$GITHUB_ENV"
       - run: node scripts/scorecard-gate.mjs --mode local
 
-  # Waits for the CodeRabbit app to finish reviewing the head commit of a pull request. On a push to main there is no review to wait for,
-  # and the script says so in the run summary instead of skipping the job.
+  # The official repository runs CodeRabbit on ready pull requests. Forks can opt in after installing the app.
   coderabbit:
     runs-on: ubuntu-latest
     timeout-minutes: 25
@@ -110,7 +109,12 @@ jobs:
       - uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020 # v4
         with:
           node-version: 22
-      - run: node scripts/coderabbit-gate.mjs --sha "$HEAD_SHA" --pr "$PR_NUMBER"
+      - name: Report CodeRabbit availability
+        if: github.repository != 'DeadInternetStudios/100x-engineer-skill' && vars.CODERABBIT_ENABLED != 'true'
+        run: echo "::notice title=CodeRabbit::SKIPPED. The fork has not enabled the CodeRabbit check."
+      - name: Check CodeRabbit review
+        if: github.repository == 'DeadInternetStudios/100x-engineer-skill' || vars.CODERABBIT_ENABLED == 'true'
+        run: node scripts/coderabbit-gate.mjs --sha "$HEAD_SHA" --pr "$PR_NUMBER"
         env:
           GITHUB_TOKEN: ${{ github.token }}
           HEAD_SHA: ${{ github.event.pull_request.head.sha }}
