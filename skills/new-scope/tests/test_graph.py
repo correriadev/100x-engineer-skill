@@ -1,4 +1,5 @@
 """Offline CLI tests using a hypothetical scheduled boleto cancellation plan."""
+from contextlib import closing
 import hashlib
 import json
 from pathlib import Path
@@ -253,7 +254,7 @@ class GraphTests(unittest.TestCase):
         self.assertEqual(self.run_cli("get", "A1")["content"], revised["content"])
         affected = {item["node"]["id"] for item in self.run_cli("impact", "A1")["links"]}
         self.assertTrue({"T1", "T2", "S1", "S2"} <= affected)
-        with sqlite3.connect(self.folder / "context.sqlite") as db:
+        with closing(sqlite3.connect(self.folder / "context.sqlite")) as db:
             change, = json.loads(db.execute("SELECT changes FROM history WHERE revision=2").fetchone()[0])
             self.assertEqual(change["before"]["content"], self.plan["nodes"][1]["content"])
 

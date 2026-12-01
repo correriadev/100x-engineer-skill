@@ -173,7 +173,13 @@ class ScopeHandoff(unittest.TestCase):
             ('R1', 'requires', 'O1'), ('O1', 'verified_by', 'S1')]])
         self.bp('apply', '--expect', '0', payload=self.plan)
         self.bp('render-scope')
-        scope = hashlib.sha256((self.folder / 'SCOPE.md').read_bytes()).hexdigest()
+        scope_path = self.folder / 'SCOPE.md'
+        canonical = scope_path.read_bytes()
+        self.assertNotIn(b'\r\n', canonical)
+        legacy = canonical.replace(b'\n', b'\r\n')
+        scope_path.write_bytes(legacy)
+        self.assertTrue(self.bp('inspect')['scope_current'])
+        scope = hashlib.sha256(legacy).hexdigest()
         qa = dict(change_id='example', scope_revision=scope, risk_coverage=[dict(risk_id='R1', obligation_ids=['QA-1'])],
                   obligations=[dict(id='QA-1', risk_ids=['R1'], acceptance_ids=['A1'], blocking=True,
                                     status='ready', pending_reason=None, failure_to_detect='Wrong result.',

@@ -307,12 +307,23 @@ def scope_text(db):
     return "\n".join(result)
 
 
+def current_scope(db, folder):
+    scope = folder / "SCOPE.md"
+    if scope.is_symlink() or not scope.is_file():
+        return None
+    actual = scope.read_bytes()
+    canonical = scope_text(db).encode("utf-8")
+    # Older Windows renders translated newlines. Bind exports to the bytes
+    # on disk so their existing revision and digest remain usable.
+    return actual if actual in (canonical, canonical.replace(b"\n", b"\r\n")) else None
+
+
 def render(db, folder):
     output = folder / "SCOPE.md"
     with tempfile.NamedTemporaryFile(dir=folder, delete=False) as stream:
         temporary = Path(stream.name)
     try:
-        temporary.write_text(scope_text(db), encoding="utf-8")
+        temporary.write_bytes(scope_text(db).encode("utf-8"))
         os.replace(temporary, output)
     finally:
         temporary.unlink(missing_ok=True)
@@ -403,9 +414,7 @@ def main():
         elif operation in {"init", "inspect"}:
             result = metadata(db)
             if operation == "inspect":
-                scope = folder / "SCOPE.md"
-                result["scope_current"] = (scope.is_file() and not scope.is_symlink()
-                                           and scope.read_text(encoding="utf-8") == scope_text(db))
+                result["scope_current"] = current_scope(db, folder) is not None
         elif operation == "get":
             result = get(db, args.node)
         elif operation in {"trace", "impact"}:
@@ -417,10 +426,10 @@ def main():
         elif operation == "coverage":
             result = coverage(db, args.node)
         elif operation in {"export-execute-scope", "export-forge"}:
-            scope = folder / "SCOPE.md"
-            if scope.is_symlink() or not scope.is_file() or scope.read_bytes() != scope_text(db).encode():
+            scope_bytes = current_scope(db, folder)
+            if scope_bytes is None:
                 raise ValueError("Render the current New Scope scope before exporting")
-            result = export_execute_scope(db, folder, metadata(db), scope.read_bytes(), root_map)
+            result = export_execute_scope(db, folder, metadata(db), scope_bytes, root_map)
         else:
             result = assess(db, root_map=root_map)
             if operation == "validate":
