@@ -1,0 +1,29 @@
+Seeded defect in a throwaway copy of HEAD: the copy drops the last file of the package.
+Changed: lib/package-copy.mjs
+Command: node verify/lifecycle.mjs --steps npx-v2,clone --depth 1 --property copy-whole
+Exit code: 1
+
+Install lifecycle. 2 steps (npx-v2, clone), every sequence of up to 1, 2 real steps run in 1.6 s, the result kept from 2026-11-27T19:27:34.653Z for these exact files (--fresh runs the search again).
+BOUNDED. Sequences stop at 1 steps, so a pass means no property broke in any of them, not that none can break in a longer one.
+  assumes one user on one machine, one install at a time (two at once is the lock, which a test covers)
+  assumes the package is this repo's own files in two versions, v1 and v2, and the clone is v1; both are laid out as npx lays them out
+  assumes no crash between the two renames of a swap (a test covers it)
+  assumes macOS or Linux paths, no Windows
+  assumes the owner changes nothing in the home folder while a step runs, and the folder run from stays empty
+FAIL  copy-whole. pkg is not a whole copy of v1 or of v2: vendor/unslop-text/scripts/unslop.mjs differ from v2. After: npx-v2.
+
+---
+
+Seeded defect in a throwaway copy of HEAD: the copy no longer leaves out a clone's .DS_Store and node_modules.
+Changed: lib/package-copy.mjs
+Command: node verify/lifecycle.mjs --steps copy --depth 1 --property copy-whole
+Exit code: 1
+
+Install lifecycle. 1 steps (copy), every sequence of up to 1, 1 real steps run in 3.6 s, the result kept from 2026-11-27T19:29:25.589Z for these exact files (--fresh runs the search again).
+BOUNDED. Sequences stop at 1 steps, so a pass means no property broke in any of them, not that none can break in a longer one.
+  assumes one user on one machine, one install at a time (two at once is the lock, which a test covers)
+  assumes the package is this repo's own files in two versions, v1 and v2, and the clone is v1; both are laid out as npx lays them out
+  assumes no crash between the two renames of a swap (a test covers it)
+  assumes macOS or Linux paths, no Windows
+  assumes the owner changes nothing in the home folder while a step runs, and the folder run from stays empty
+FAIL  copy-whole. pkg is not a whole copy of v1 or of v2: lib/.DS_Store, lib/node_modules, lib/node_modules/y and 4 more differ from v2. After: copy.

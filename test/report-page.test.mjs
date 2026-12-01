@@ -3,12 +3,29 @@ import fs from 'node:fs';
 import path from 'node:path';
 import test from 'node:test';
 import { pathToFileURL } from 'node:url';
+import { shellWord } from '../lib/paths.mjs';
 import { resolvePlaywright } from '../lib/playwright.mjs';
-import { browserSkip as skip, cli, sandbox } from './helpers.mjs';
+import { assertCommandEnters, browserSkip as skip, cli, sandbox } from './helpers.mjs';
 import { CHECK_OUTPUT, FINDINGS, makeProject, PROJECT_MD, runJson } from './projects.mjs';
 
 const finish = (box) => cli(['finish'], { cwd: box.project, env: box.env });
 const read = (box, name) => fs.readFileSync(path.join(box.project, '.100x', name), 'utf8');
+
+test('a folder is one shell word on POSIX and Windows', () => {
+  assert.equal(shellWord('/Users/me/app-2', 'linux'), '/Users/me/app-2');
+  assert.equal(shellWord('/Users/me/Café٢', 'darwin'), '/Users/me/Café٢');
+  assert.equal(shellWord('/Users/me/My App', 'linux'), "'/Users/me/My App'");
+  assert.equal(shellWord("/Users/me/O'Brien", 'darwin'), "'/Users/me/O'\\''Brien'");
+  assert.equal(shellWord('/Users/me/(draft)&done;$HOME', 'linux'), "'/Users/me/(draft)&done;$HOME'");
+  assert.equal(shellWord('~/real-folder', 'linux'), "'~/real-folder'");
+  assert.equal(shellWord('/tmp/a~b', 'linux'), '/tmp/a~b');
+  assert.equal(shellWord('/tmp/a,b', 'linux'), '/tmp/a,b');
+  assert.equal(shellWord('C:\\Users\\me\\App', 'win32'), 'C:\\Users\\me\\App');
+  assert.equal(shellWord('C:\\Users\\RUNNER~1\\x', 'win32'), 'C:\\Users\\RUNNER~1\\x');
+  assert.equal(shellWord('~\\real-folder', 'win32'), '"~\\real-folder"');
+  assert.equal(shellWord('C:\\Users\\me\\My App', 'win32'), '"C:\\Users\\me\\My App"');
+  assert.equal(shellWord('C:\\Users\\me,other\\App', 'win32'), '"C:\\Users\\me,other\\App"');
+});
 
 const FAILING = {
   verdict: 'fine',
@@ -207,6 +224,18 @@ test('the page lets the owner run it and look at it: the command with its folder
   assert.match(page, /<button type="button" data-copy="cd [^"]*project &amp;&amp; PORT=4173 npm start">Copy run command<\/button><a href="http:\/\/127\.0\.0\.1:5999\/">Then open http:\/\/127\.0\.0\.1:5999\/<\/a>/);
   assert.match(page, /<figure class="hero"><a href="hero\.png"><img src="hero\.png"/);
   assert.match(page, /<script>[^<]*data-copy[^<]*<\/script>/, 'the copy button has its script');
+  box.cleanup();
+});
+
+test('the report command quotes a run folder with a space and an apostrophe', () => {
+  const box = sandbox();
+  const root = path.join(box.dir, "My App's");
+  fs.mkdirSync(root);
+  makeProject(box, { root, run: runJson({ runCmd: 'pwd' }) });
+  const result = cli(['report'], { cwd: root, env: box.env });
+  assert.equal(result.code, 0, result.err + result.out);
+  const page = fs.readFileSync(path.join(root, '.100x', 'REPORT.html'), 'utf8');
+  assertCommandEnters(page, root);
   box.cleanup();
 });
 

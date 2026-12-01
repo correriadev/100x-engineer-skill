@@ -1,0 +1,94 @@
+name: release
+
+# Builds the one release file from the commit a v* tag points at, writes its SHA-256, attests both, and publishes them with the attestation as a file.
+# The attestation says which workflow built which file from which commit. It does not say the code is safe.
+# docs/install.md and SECURITY.md say how to check a download.
+#
+# A run started by hand (Actions, Run workflow) builds the file and prints the checksum to pin. It publishes nothing, even when it is started on a tag.
+
+on:
+  push:
+    tags: ['v*']
+  workflow_dispatch:
+
+# Nothing by default. Each job asks for what its steps need.
+permissions: {}
+
+concurrency:
+  group: release-${{ github.ref }}
+  cancel-in-progress: false
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    permissions:
+      contents: read
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4.4.0
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020 # v4
+        with:
+          node-version: 22
+      - name: The tag and package.json name the same version
+        if: github.event_name == 'push' && github.ref_type == 'tag'
+        run: |
+          version=$(node -p "require('./package.json').version")
+          if [ "$GITHUB_REF_NAME" != "v$version" ]; then
+            echo "The tag is $GITHUB_REF_NAME and package.json says $version. Nothing was built." >&2
+            exit 1
+          fi
+      - name: Build the release file and its checksum
+        run: |
+          mkdir dist
+          npm pack --ignore-scripts --pack-destination dist
+          (cd dist && sha256sum -- *.tgz > SHA256SUMS && cat SHA256SUMS)
+      - name: Compare with the checksum docs/install.md names
+        env:
+          IS_TAG: ${{ github.event_name == 'push' && github.ref_type == 'tag' }}
+        run: |
+          if [ "$IS_TAG" = true ]; then
+            node scripts/release-pin.mjs dist/*.tgz
+          else
+            node scripts/release-pin.mjs dist/*.tgz --report
+          fi
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4
+        with:
+          name: release
+          path: dist/
+          if-no-files-found: error
+          retention-days: 7
+
+  publish:
+    if: github.event_name == 'push' && github.ref_type == 'tag'
+    needs: build
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    permissions:
+      contents: write
+      id-token: write
+      attestations: write
+    steps:
+      - uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333 # v8.0.2
+        with:
+          name: release
+          path: dist
+      - id: attest
+        uses: actions/attest-build-provenance@4d101475d8b20a2381f78447822ac1eab6504dd8 # v4.2.2
+        with:
+          subject-path: |
+            dist/*.tgz
+            dist/SHA256SUMS
+      - name: Publish the release
+        env:
+          GH_TOKEN: ${{ github.token }}
+          TAG: ${{ github.ref_name }}
+          REPO: ${{ github.repository }}
+          BUNDLE: ${{ steps.attest.outputs.bundle-path }}
+        run: |
+          # The attestation is SLSA provenance. As a file next to the release it can be checked without the network, and OpenSSF Scorecard looks for the name *.intoto.jsonl.
+          provenance="dist/$(basename dist/*.tgz .tgz).intoto.jsonl"
+          cp "$BUNDLE" "$provenance"
+          gh release view "$TAG" --repo "$REPO" >/dev/null 2>&1 || gh release create "$TAG" --repo "$REPO" --verify-tag --title "$TAG" --generate-notes
+          gh release upload "$TAG" --repo "$REPO" dist/*.tgz dist/SHA256SUMS "$provenance"

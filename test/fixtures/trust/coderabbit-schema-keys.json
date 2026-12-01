@@ -1,0 +1,1184 @@
+{
+ "_source": "https://coderabbit.ai/integrations/schema.v2.json",
+ "_fetched": "2026-11-30",
+ "_note": "Every key path the schema defines, with its type and enum. test/trust-coderabbit.test.mjs checks .coderabbit.yaml against it, so a key CodeRabbit ignores cannot sit there unnoticed.",
+ "keys": {
+  "chat": {
+   "type": "object"
+  },
+  "chat.allow_non_org_members": {
+   "type": "boolean"
+  },
+  "chat.art": {
+   "type": "boolean"
+  },
+  "chat.auto_reply": {
+   "type": "boolean"
+  },
+  "chat.integrations": {
+   "type": "object"
+  },
+  "chat.integrations.jira": {
+   "type": "object"
+  },
+  "chat.integrations.jira.issue_template": {
+   "type": "string"
+  },
+  "chat.integrations.jira.usage": {
+   "type": "string",
+   "enum": [
+    "auto",
+    "enabled",
+    "disabled"
+   ]
+  },
+  "chat.integrations.linear": {
+   "type": "object"
+  },
+  "chat.integrations.linear.usage": {
+   "type": "string",
+   "enum": [
+    "auto",
+    "enabled",
+    "disabled"
+   ]
+  },
+  "code_generation": {
+   "type": "object"
+  },
+  "code_generation.docstrings": {
+   "type": "object"
+  },
+  "code_generation.docstrings.language": {
+   "type": "string",
+   "enum": [
+    "de",
+    "de-DE",
+    "de-AT",
+    "de-CH",
+    "en",
+    "en-US",
+    "en-AU",
+    "en-GB",
+    "en-CA",
+    "en-NZ",
+    "en-ZA",
+    "es",
+    "es-AR",
+    "fr",
+    "fr-CA",
+    "fr-CH",
+    "fr-BE",
+    "nl",
+    "nl-BE",
+    "pt-AO",
+    "pt",
+    "pt-BR",
+    "pt-MZ",
+    "pt-PT",
+    "ar",
+    "ast-ES",
+    "ast",
+    "be-BY",
+    "be",
+    "br-FR",
+    "br",
+    "ca-ES",
+    "ca",
+    "ca-ES-valencia",
+    "ca-ES-balear",
+    "da-DK",
+    "da",
+    "de-DE-x-simple-language",
+    "el-GR",
+    "el",
+    "eo",
+    "fa",
+    "ga-IE",
+    "ga",
+    "gl-ES",
+    "gl",
+    "it",
+    "ja-JP",
+    "ja",
+    "km-KH",
+    "km",
+    "ko-KR",
+    "ko",
+    "pl-PL",
+    "pl",
+    "ro-RO",
+    "ro",
+    "ru-RU",
+    "ru",
+    "sk-SK",
+    "sk",
+    "sl-SI",
+    "sl",
+    "sv",
+    "ta-IN",
+    "ta",
+    "tl-PH",
+    "tl",
+    "tr",
+    "uk-UA",
+    "uk",
+    "zh-CN",
+    "zh",
+    "zh-TW",
+    "crh-UA",
+    "crh",
+    "cs-CZ",
+    "cs",
+    "nb",
+    "no",
+    "nl-NL",
+    "de-DE-x-simple-language-DE",
+    "es-ES",
+    "it-IT",
+    "fa-IR",
+    "sv-SE",
+    "de-LU",
+    "fr-FR",
+    "bg-BG",
+    "bg",
+    "he-IL",
+    "he",
+    "hi-IN",
+    "hi",
+    "vi-VN",
+    "vi",
+    "th-TH",
+    "th",
+    "bn-BD",
+    "bn"
+   ]
+  },
+  "code_generation.docstrings.path_instructions": {
+   "type": "array"
+  },
+  "code_generation.unit_tests": {
+   "type": "object"
+  },
+  "code_generation.unit_tests.path_instructions": {
+   "type": "array"
+  },
+  "early_access": {
+   "type": "boolean"
+  },
+  "enable_free_tier": {
+   "type": "boolean"
+  },
+  "inheritance": {
+   "type": "boolean"
+  },
+  "issue_enrichment": {
+   "type": "object"
+  },
+  "issue_enrichment.auto_enrich": {
+   "type": "object"
+  },
+  "issue_enrichment.auto_enrich.enabled": {
+   "type": "boolean"
+  },
+  "issue_enrichment.labeling": {
+   "type": "object"
+  },
+  "issue_enrichment.labeling.auto_apply_labels": {
+   "type": "boolean"
+  },
+  "issue_enrichment.labeling.labeling_instructions": {
+   "type": "array"
+  },
+  "issue_enrichment.planning": {
+   "type": "object"
+  },
+  "issue_enrichment.planning.auto_planning": {
+   "type": "object"
+  },
+  "issue_enrichment.planning.auto_planning.enabled": {
+   "type": "boolean"
+  },
+  "issue_enrichment.planning.auto_planning.labels": {
+   "type": "array"
+  },
+  "issue_enrichment.planning.enabled": {
+   "type": "boolean"
+  },
+  "knowledge_base": {
+   "type": "object"
+  },
+  "knowledge_base.automatic_linking_mode": {
+   "type": "string",
+   "enum": [
+    "auto",
+    "enabled",
+    "disabled"
+   ]
+  },
+  "knowledge_base.automatic_repository_linking": {
+   "type": "boolean"
+  },
+  "knowledge_base.code_guidelines": {
+   "type": "object"
+  },
+  "knowledge_base.code_guidelines.enabled": {
+   "type": "boolean"
+  },
+  "knowledge_base.code_guidelines.filePatterns": {
+   "type": "array"
+  },
+  "knowledge_base.issues": {
+   "type": "object"
+  },
+  "knowledge_base.issues.scope": {
+   "type": "string",
+   "enum": [
+    "local",
+    "global",
+    "auto"
+   ]
+  },
+  "knowledge_base.jira": {
+   "type": "object"
+  },
+  "knowledge_base.jira.excluded_project_keys": {
+   "type": "array"
+  },
+  "knowledge_base.jira.project_keys": {
+   "type": "array"
+  },
+  "knowledge_base.jira.usage": {
+   "type": "string",
+   "enum": [
+    "auto",
+    "enabled",
+    "disabled"
+   ]
+  },
+  "knowledge_base.learnings": {
+   "type": "object"
+  },
+  "knowledge_base.learnings.approval_delay": {
+   "type": "integer"
+  },
+  "knowledge_base.learnings.scope": {
+   "type": "string",
+   "enum": [
+    "local",
+    "global",
+    "auto"
+   ]
+  },
+  "knowledge_base.linear": {
+   "type": "object"
+  },
+  "knowledge_base.linear.team_keys": {
+   "type": "array"
+  },
+  "knowledge_base.linear.usage": {
+   "type": "string",
+   "enum": [
+    "auto",
+    "enabled",
+    "disabled"
+   ]
+  },
+  "knowledge_base.linked_repositories": {
+   "type": "array"
+  },
+  "knowledge_base.mcp": {
+   "type": "object"
+  },
+  "knowledge_base.mcp.disabled_servers": {
+   "type": "array"
+  },
+  "knowledge_base.mcp.usage": {
+   "type": "string",
+   "enum": [
+    "auto",
+    "enabled",
+    "disabled"
+   ]
+  },
+  "knowledge_base.opt_out": {
+   "type": "boolean"
+  },
+  "knowledge_base.pull_requests": {
+   "type": "object"
+  },
+  "knowledge_base.pull_requests.scope": {
+   "type": "string",
+   "enum": [
+    "local",
+    "global",
+    "auto"
+   ]
+  },
+  "knowledge_base.web_search": {
+   "type": "object"
+  },
+  "knowledge_base.web_search.enabled": {
+   "type": "boolean"
+  },
+  "language": {
+   "type": "string",
+   "enum": [
+    "de",
+    "de-DE",
+    "de-AT",
+    "de-CH",
+    "en",
+    "en-US",
+    "en-AU",
+    "en-GB",
+    "en-CA",
+    "en-NZ",
+    "en-ZA",
+    "es",
+    "es-AR",
+    "fr",
+    "fr-CA",
+    "fr-CH",
+    "fr-BE",
+    "nl",
+    "nl-BE",
+    "pt-AO",
+    "pt",
+    "pt-BR",
+    "pt-MZ",
+    "pt-PT",
+    "ar",
+    "ast-ES",
+    "ast",
+    "be-BY",
+    "be",
+    "br-FR",
+    "br",
+    "ca-ES",
+    "ca",
+    "ca-ES-valencia",
+    "ca-ES-balear",
+    "da-DK",
+    "da",
+    "de-DE-x-simple-language",
+    "el-GR",
+    "el",
+    "eo",
+    "fa",
+    "ga-IE",
+    "ga",
+    "gl-ES",
+    "gl",
+    "it",
+    "ja-JP",
+    "ja",
+    "km-KH",
+    "km",
+    "ko-KR",
+    "ko",
+    "pl-PL",
+    "pl",
+    "ro-RO",
+    "ro",
+    "ru-RU",
+    "ru",
+    "sk-SK",
+    "sk",
+    "sl-SI",
+    "sl",
+    "sv",
+    "ta-IN",
+    "ta",
+    "tl-PH",
+    "tl",
+    "tr",
+    "uk-UA",
+    "uk",
+    "zh-CN",
+    "zh",
+    "zh-TW",
+    "crh-UA",
+    "crh",
+    "cs-CZ",
+    "cs",
+    "nb",
+    "no",
+    "nl-NL",
+    "de-DE-x-simple-language-DE",
+    "es-ES",
+    "it-IT",
+    "fa-IR",
+    "sv-SE",
+    "de-LU",
+    "fr-FR",
+    "bg-BG",
+    "bg",
+    "he-IL",
+    "he",
+    "hi-IN",
+    "hi",
+    "vi-VN",
+    "vi",
+    "th-TH",
+    "th",
+    "bn-BD",
+    "bn"
+   ]
+  },
+  "reviews": {
+   "type": "object"
+  },
+  "reviews.abort_on_close": {
+   "type": "boolean"
+  },
+  "reviews.allow_author_approval": {
+   "type": "boolean"
+  },
+  "reviews.assess_linked_issues": {
+   "type": "boolean"
+  },
+  "reviews.auto_apply_labels": {
+   "type": "boolean"
+  },
+  "reviews.auto_approvals": {
+   "type": "object"
+  },
+  "reviews.auto_approvals.allow_author_approval": {
+   "type": "boolean"
+  },
+  "reviews.auto_approvals.approve_on_skipped_review": {
+   "type": "boolean"
+  },
+  "reviews.auto_approvals.enabled": {
+   "type": "boolean"
+  },
+  "reviews.auto_approvals.max_merge_risk": {
+   "type": "string",
+   "enum": [
+    "minimal",
+    "low",
+    "moderate",
+    "high",
+    "critical"
+   ]
+  },
+  "reviews.auto_approvals.max_security_risk": {
+   "type": "string",
+   "enum": [
+    "minimal",
+    "low",
+    "moderate",
+    "high",
+    "critical"
+   ]
+  },
+  "reviews.auto_approvals.min_blocking_severity": {
+   "type": "string",
+   "enum": [
+    "major",
+    "critical"
+   ]
+  },
+  "reviews.auto_approvals.overrides": {
+   "type": "array"
+  },
+  "reviews.auto_assign_reviewers": {
+   "type": "boolean"
+  },
+  "reviews.auto_review": {
+   "type": "object"
+  },
+  "reviews.auto_review.auto_incremental_review": {
+   "type": "boolean"
+  },
+  "reviews.auto_review.auto_pause_after_reviewed_commits": {
+   "type": "integer"
+  },
+  "reviews.auto_review.base_branches": {
+   "type": "array"
+  },
+  "reviews.auto_review.description_keyword": {
+   "type": "string"
+  },
+  "reviews.auto_review.drafts": {
+   "type": "boolean"
+  },
+  "reviews.auto_review.enabled": {
+   "type": "boolean"
+  },
+  "reviews.auto_review.ignore_title_keywords": {
+   "type": "array"
+  },
+  "reviews.auto_review.ignore_usernames": {
+   "type": "array"
+  },
+  "reviews.auto_review.labels": {
+   "type": "array"
+  },
+  "reviews.auto_title_instructions": {
+   "type": "string"
+  },
+  "reviews.auto_title_placeholder": {
+   "type": "string"
+  },
+  "reviews.changed_files_summary": {
+   "type": "boolean"
+  },
+  "reviews.collapse_walkthrough": {
+   "type": "boolean"
+  },
+  "reviews.commit_status": {
+   "type": "boolean"
+  },
+  "reviews.disable_cache": {
+   "type": "boolean"
+  },
+  "reviews.enable_prompt_for_ai_agents": {
+   "type": "boolean"
+  },
+  "reviews.estimate_code_review_effort": {
+   "type": "boolean"
+  },
+  "reviews.fail_commit_status": {
+   "type": "boolean"
+  },
+  "reviews.finishing_touches": {
+   "type": "object"
+  },
+  "reviews.finishing_touches.autofix": {
+   "type": "object"
+  },
+  "reviews.finishing_touches.autofix.enabled": {
+   "type": "boolean"
+  },
+  "reviews.finishing_touches.custom": {
+   "type": "array"
+  },
+  "reviews.finishing_touches.docstrings": {
+   "type": "object"
+  },
+  "reviews.finishing_touches.docstrings.enabled": {
+   "type": "boolean"
+  },
+  "reviews.finishing_touches.fix_ci": {
+   "type": "object"
+  },
+  "reviews.finishing_touches.fix_ci.enabled": {
+   "type": "boolean"
+  },
+  "reviews.finishing_touches.resolve_merge_conflict": {
+   "type": "object"
+  },
+  "reviews.finishing_touches.resolve_merge_conflict.enabled": {
+   "type": "boolean"
+  },
+  "reviews.finishing_touches.simplify": {
+   "type": "object"
+  },
+  "reviews.finishing_touches.simplify.enabled": {
+   "type": "boolean"
+  },
+  "reviews.finishing_touches.unit_tests": {
+   "type": "object"
+  },
+  "reviews.finishing_touches.unit_tests.enabled": {
+   "type": "boolean"
+  },
+  "reviews.high_level_summary": {
+   "type": "boolean"
+  },
+  "reviews.high_level_summary_in_walkthrough": {
+   "type": "boolean"
+  },
+  "reviews.high_level_summary_instructions": {
+   "type": "string"
+  },
+  "reviews.high_level_summary_placeholder": {
+   "type": "string"
+  },
+  "reviews.in_progress_fortune": {
+   "type": "boolean"
+  },
+  "reviews.labeling_instructions": {
+   "type": "array"
+  },
+  "reviews.merge_risk_instructions": {
+   "type": "string"
+  },
+  "reviews.mutually_exclusive_groups": {
+   "type": "object"
+  },
+  "reviews.path_filters": {
+   "type": "array"
+  },
+  "reviews.path_instructions": {
+   "type": "array"
+  },
+  "reviews.poem": {
+   "type": "boolean"
+  },
+  "reviews.post_merge_actions": {
+   "type": "array"
+  },
+  "reviews.pre_merge_checks": {
+   "type": "object"
+  },
+  "reviews.pre_merge_checks.custom_checks": {
+   "type": "array"
+  },
+  "reviews.pre_merge_checks.description": {
+   "type": "object"
+  },
+  "reviews.pre_merge_checks.description.mode": {
+   "type": "string",
+   "enum": [
+    "off",
+    "warning",
+    "error"
+   ]
+  },
+  "reviews.pre_merge_checks.docstrings": {
+   "type": "object"
+  },
+  "reviews.pre_merge_checks.docstrings.mode": {
+   "type": "string",
+   "enum": [
+    "off",
+    "warning",
+    "error"
+   ]
+  },
+  "reviews.pre_merge_checks.docstrings.threshold": {
+   "type": "number"
+  },
+  "reviews.pre_merge_checks.issue_assessment": {
+   "type": "object"
+  },
+  "reviews.pre_merge_checks.issue_assessment.mode": {
+   "type": "string",
+   "enum": [
+    "off",
+    "warning",
+    "error"
+   ]
+  },
+  "reviews.pre_merge_checks.override_requested_reviewers_only": {
+   "type": "boolean"
+  },
+  "reviews.pre_merge_checks.title": {
+   "type": "object"
+  },
+  "reviews.pre_merge_checks.title.mode": {
+   "type": "string",
+   "enum": [
+    "off",
+    "warning",
+    "error"
+   ]
+  },
+  "reviews.pre_merge_checks.title.requirements": {
+   "type": "string"
+  },
+  "reviews.profile": {
+   "type": "string",
+   "enum": [
+    "quiet",
+    "chill",
+    "assertive"
+   ]
+  },
+  "reviews.related_issues": {
+   "type": "boolean"
+  },
+  "reviews.related_prs": {
+   "type": "boolean"
+  },
+  "reviews.request_changes_workflow": {
+   "type": "boolean"
+  },
+  "reviews.review_details": {
+   "type": "boolean"
+  },
+  "reviews.review_info": {
+   "type": "boolean"
+  },
+  "reviews.review_progress": {
+   "type": "boolean"
+  },
+  "reviews.review_status": {
+   "type": "boolean"
+  },
+  "reviews.security_risk_instructions": {
+   "type": "string"
+  },
+  "reviews.sequence_diagrams": {
+   "type": "boolean"
+  },
+  "reviews.slop_detection": {
+   "type": "object"
+  },
+  "reviews.slop_detection.enabled": {
+   "type": "boolean"
+  },
+  "reviews.slop_detection.include_all_authors": {
+   "type": "boolean"
+  },
+  "reviews.slop_detection.label": {
+   "type": "string"
+  },
+  "reviews.suggested_labels": {
+   "type": "boolean"
+  },
+  "reviews.suggested_reviewers": {
+   "type": "boolean"
+  },
+  "reviews.suggested_reviewers_instructions": {
+   "type": "array"
+  },
+  "reviews.tools": {
+   "type": "object"
+  },
+  "reviews.tools.actionlint": {
+   "type": "object"
+  },
+  "reviews.tools.actionlint.enabled": {
+   "type": "boolean"
+  },
+  "reviews.tools.ast-grep": {
+   "type": "object"
+  },
+  "reviews.tools.ast-grep.enabled": {
+   "type": "boolean"
+  },
+  "reviews.tools.ast-grep.essential_rules": {
+   "type": "boolean"
+  },
+  "reviews.tools.ast-grep.packages": {
+   "type": "array"
+  },
+  "reviews.tools.ast-grep.rule_dirs": {
+   "type": "array"
+  },
+  "reviews.tools.ast-grep.util_dirs": {
+   "type": "array"
+  },
+  "reviews.tools.biome": {
+   "type": "object"
+  },
+  "reviews.tools.biome.enabled": {
+   "type": "boolean"
+  },
+  "reviews.tools.blinter": {
+   "type": "object"
+  },
+  "reviews.tools.blinter.enabled": {
+   "type": "boolean"
+  },
+  "reviews.tools.brakeman": {
+   "type": "object"
+  },
+  "reviews.tools.brakeman.enabled": {
+   "type": "boolean"
+  },
+  "reviews.tools.buf": {
+   "type": "object"
+  },
+  "reviews.tools.buf.enabled": {
+   "type": "boolean"
+  },
+  "reviews.tools.checkmake": {
+   "type": "object"
+  },
+  "reviews.tools.checkmake.enabled": {
+   "type": "boolean"
+  },
+  "reviews.tools.checkov": {
+   "type": "object"
+  },
+  "reviews.tools.checkov.enabled": {
+   "type": "boolean"
+  },
+  "reviews.tools.circleci": {
+   "type": "object"
+  },
+  "reviews.tools.circleci.enabled": {
+   "type": "boolean"
+  },
+  "reviews.tools.clang": {
+   "type": "object"
+  },
+  "reviews.tools.clang.enabled": {
+   "type": "boolean"
+  },
+  "reviews.tools.clippy": {
+   "type": "object"
+  },
+  "reviews.tools.clippy.enabled": {
+   "type": "boolean"
+  },
+  "reviews.tools.cppcheck": {
+   "type": "object"
+  },
+  "reviews.tools.cppcheck.enabled": {
+   "type": "boolean"
+  },
+  "reviews.tools.detekt": {
+   "type": "object"
+  },
+  "reviews.tools.detekt.config_file": {
+   "type": "string"
+  },
+  "reviews.tools.detekt.enabled": {
+   "type": "boolean"
+  },
+  "reviews.tools.dotenvLint": {
+   "type": "object"
+  },
+  "reviews.tools.dotenvLint.enabled": {
+   "type": "boolean"
+  },
+  "reviews.tools.emberTemplateLint": {
+   "type": "object"
+  },
+  "reviews.tools.emberTemplateLint.enabled": {
+   "type": "boolean"
+  },
+  "reviews.tools.eslint": {
+   "type": "object"
+  },
+  "reviews.tools.eslint.config_file": {
+   "type": "string"
+  },
+  "reviews.tools.eslint.e18e": {
+   "type": "object"
+  },
+  "reviews.tools.eslint.e18e.enabled": {
+   "type": "boolean"
+  },
+  "reviews.tools.eslint.enabled": {
+   "type": "boolean"
+  },
+  "reviews.tools.fbinfer": {
+   "type": "object"
+  },
+  "reviews.tools.fbinfer.enable_java": {
+   "type": "boolean"
+  },
+  "reviews.tools.fbinfer.enabled": {
+   "type": "boolean"
+  },
+  "reviews.tools.flake8": {
+   "type": "object"
+  },
+  "reviews.tools.flake8.enabled": {
+   "type": "boolean"
+  },
+  "reviews.tools.fortitudeLint": {
+   "type": "object"
+  },
+  "reviews.tools.fortitudeLint.enabled": {
+   "type": "boolean"
+  },
+  "reviews.tools.github-checks": {
+   "type": "object"
+  },
+  "reviews.tools.github-checks.enabled": {
+   "type": "boolean"
+  },
+  "reviews.tools.gitleaks": {
+   "type": "object"
+  },
+  "reviews.tools.gitleaks.enabled": {
+   "type": "boolean"
+  },
+  "reviews.tools.golangci-lint": {
+   "type": "object"
+  },
+  "reviews.tools.golangci-lint.config_file": {
+   "type": "string"
+  },
+  "reviews.tools.golangci-lint.enabled": {
+   "type": "boolean"
+  },
+  "reviews.tools.hadolint": {
+   "type": "object"
+  },
+  "reviews.tools.hadolint.enabled": {
+   "type": "boolean"
+  },
+  "reviews.tools.htmlhint": {
+   "type": "object"
+  },
+  "reviews.tools.htmlhint.enabled": {
+   "type": "boolean"
+  },
+  "reviews.tools.languagetool": {
+   "type": "object"
+  },
+  "reviews.tools.languagetool.disabled_categories": {
+   "type": "array"
+  },
+  "reviews.tools.languagetool.disabled_rules": {
+   "type": "array"
+  },
+  "reviews.tools.languagetool.enabled": {
+   "type": "boolean"
+  },
+  "reviews.tools.languagetool.enabled_categories": {
+   "type": "array"
+  },
+  "reviews.tools.languagetool.enabled_only": {
+   "type": "boolean"
+  },
+  "reviews.tools.languagetool.enabled_rules": {
+   "type": "array"
+  },
+  "reviews.tools.languagetool.level": {
+   "type": "string",
+   "enum": [
+    "default",
+    "picky"
+   ]
+  },
+  "reviews.tools.luacheck": {
+   "type": "object"
+  },
+  "reviews.tools.luacheck.enabled": {
+   "type": "boolean"
+  },
+  "reviews.tools.markdownlint": {
+   "type": "object"
+  },
+  "reviews.tools.markdownlint.enabled": {
+   "type": "boolean"
+  },
+  "reviews.tools.oasdiff": {
+   "type": "object"
+  },
+  "reviews.tools.oasdiff.enabled": {
+   "type": "boolean"
+  },
+  "reviews.tools.opengrep": {
+   "type": "object"
+  },
+  "reviews.tools.opengrep.enabled": {
+   "type": "boolean"
+  },
+  "reviews.tools.osvScanner": {
+   "type": "object"
+  },
+  "reviews.tools.osvScanner.enabled": {
+   "type": "boolean"
+  },
+  "reviews.tools.oxc": {
+   "type": "object"
+  },
+  "reviews.tools.oxc.enabled": {
+   "type": "boolean"
+  },
+  "reviews.tools.phpcs": {
+   "type": "object"
+  },
+  "reviews.tools.phpcs.enabled": {
+   "type": "boolean"
+  },
+  "reviews.tools.phpmd": {
+   "type": "object"
+  },
+  "reviews.tools.phpmd.enabled": {
+   "type": "boolean"
+  },
+  "reviews.tools.phpstan": {
+   "type": "object"
+  },
+  "reviews.tools.phpstan.enabled": {
+   "type": "boolean"
+  },
+  "reviews.tools.phpstan.level": {
+   "type": "string",
+   "enum": [
+    "0",
+    "1",
+    "2",
+    "3",
+    "4",
+    "5",
+    "6",
+    "7",
+    "8",
+    "9",
+    "default",
+    "max"
+   ]
+  },
+  "reviews.tools.pmd": {
+   "type": "object"
+  },
+  "reviews.tools.pmd.config_file": {
+   "type": "string"
+  },
+  "reviews.tools.pmd.enabled": {
+   "type": "boolean"
+  },
+  "reviews.tools.presidio": {
+   "type": "object"
+  },
+  "reviews.tools.presidio.enabled": {
+   "type": "boolean"
+  },
+  "reviews.tools.prismaLint": {
+   "type": "object"
+  },
+  "reviews.tools.prismaLint.enabled": {
+   "type": "boolean"
+  },
+  "reviews.tools.psscriptanalyzer": {
+   "type": "object"
+  },
+  "reviews.tools.psscriptanalyzer.enabled": {
+   "type": "boolean"
+  },
+  "reviews.tools.pylint": {
+   "type": "object"
+  },
+  "reviews.tools.pylint.enabled": {
+   "type": "boolean"
+  },
+  "reviews.tools.reactDoctor": {
+   "type": "object"
+  },
+  "reviews.tools.reactDoctor.enabled": {
+   "type": "boolean"
+  },
+  "reviews.tools.regal": {
+   "type": "object"
+  },
+  "reviews.tools.regal.enabled": {
+   "type": "boolean"
+  },
+  "reviews.tools.rubocop": {
+   "type": "object"
+  },
+  "reviews.tools.rubocop.enabled": {
+   "type": "boolean"
+  },
+  "reviews.tools.ruff": {
+   "type": "object"
+  },
+  "reviews.tools.ruff.config_file": {
+   "type": "string"
+  },
+  "reviews.tools.ruff.enabled": {
+   "type": "boolean"
+  },
+  "reviews.tools.semgrep": {
+   "type": "object"
+  },
+  "reviews.tools.semgrep.config_file": {
+   "type": "string"
+  },
+  "reviews.tools.semgrep.enabled": {
+   "type": "boolean"
+  },
+  "reviews.tools.shellcheck": {
+   "type": "object"
+  },
+  "reviews.tools.shellcheck.enabled": {
+   "type": "boolean"
+  },
+  "reviews.tools.shopifyThemeCheck": {
+   "type": "object"
+  },
+  "reviews.tools.shopifyThemeCheck.enabled": {
+   "type": "boolean"
+  },
+  "reviews.tools.skillspector": {
+   "type": "object"
+  },
+  "reviews.tools.skillspector.enabled": {
+   "type": "boolean"
+  },
+  "reviews.tools.smartyLint": {
+   "type": "object"
+  },
+  "reviews.tools.smartyLint.enabled": {
+   "type": "boolean"
+  },
+  "reviews.tools.sqlfluff": {
+   "type": "object"
+  },
+  "reviews.tools.sqlfluff.config_file": {
+   "type": "string"
+  },
+  "reviews.tools.sqlfluff.enabled": {
+   "type": "boolean"
+  },
+  "reviews.tools.squawk": {
+   "type": "object"
+  },
+  "reviews.tools.squawk.enabled": {
+   "type": "boolean"
+  },
+  "reviews.tools.stylelint": {
+   "type": "object"
+  },
+  "reviews.tools.stylelint.enabled": {
+   "type": "boolean"
+  },
+  "reviews.tools.swiftlint": {
+   "type": "object"
+  },
+  "reviews.tools.swiftlint.config_file": {
+   "type": "string"
+  },
+  "reviews.tools.swiftlint.enabled": {
+   "type": "boolean"
+  },
+  "reviews.tools.tflint": {
+   "type": "object"
+  },
+  "reviews.tools.tflint.enabled": {
+   "type": "boolean"
+  },
+  "reviews.tools.trivy": {
+   "type": "object"
+  },
+  "reviews.tools.trivy.enabled": {
+   "type": "boolean"
+  },
+  "reviews.tools.trufflehog": {
+   "type": "object"
+  },
+  "reviews.tools.trufflehog.enabled": {
+   "type": "boolean"
+  },
+  "reviews.tools.vale": {
+   "type": "object"
+  },
+  "reviews.tools.vale.enabled": {
+   "type": "boolean"
+  },
+  "reviews.tools.verilator": {
+   "type": "object"
+  },
+  "reviews.tools.verilator.enabled": {
+   "type": "boolean"
+  },
+  "reviews.tools.yamllint": {
+   "type": "object"
+  },
+  "reviews.tools.yamllint.enabled": {
+   "type": "boolean"
+  },
+  "reviews.tools.zizmor": {
+   "type": "object"
+  },
+  "reviews.tools.zizmor.enabled": {
+   "type": "boolean"
+  },
+  "tone_instructions": {
+   "type": "string"
+  }
+ }
+}

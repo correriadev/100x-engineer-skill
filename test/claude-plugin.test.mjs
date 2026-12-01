@@ -58,7 +58,7 @@ test('the plugin folder holds no script, no package-manager file and none of the
     assert.notEqual(bytes.subarray(0, 2).toString('latin1'), '#!', `${rel} starts with #!`);
     assert.ok(!bytes.includes(0), `${rel} holds a NUL byte`);
     assert.doesNotThrow(() => utf8.decode(bytes), `${rel} is not UTF-8`);
-    // The portal blocked asset-check.mjs, the one file that held this literal, and takes an .svg only as the plugin icon. A script that checks SVG files writes the tag as a lookahead, /<(?=svg)/.
+    // The directory takes an .svg only as the plugin icon, and its upload check once took asset-check.mjs for an SVG because the script held the tag as text. The script now finds an SVG by the name of its root element, so no shipped file needs the tag.
     assert.ok(!/<svg\b/i.test(bytes.toString('utf8')), `${rel} holds an SVG tag, which the portal can take for an SVG file under another name`);
     // A content sniffer (libmagic's `file`) calls any file with a line that starts `import x from 'y';` Java source, so the file is not text to it. The templates leave the semicolon off.
     assert.ok(!/^import [^\n]*;[ \t]*$/m.test(bytes.toString('utf8')), `${rel} has an import line that ends with a semicolon, which a content sniffer reads as Java source`);
@@ -69,10 +69,13 @@ test('the plugin folder holds no script, no package-manager file and none of the
 
 test('every call in the plugin form names the plugin by its manifest name', () => {
   const callForm = /\/([a-z0-9][a-z0-9-]*):100x\b/g;
+  // Pi's own command for a skill is /skill:<name>. The plugin ships the skills as they are, so that one keeps its prefix in the copy.
+  const OTHER_APP = new Set(['skill']);
   let seen = 0;
   for (const rel of files.filter((f) => f.endsWith('.md'))) {
     for (const [, prefix] of fs.readFileSync(path.join(dir, rel), 'utf8').matchAll(callForm)) {
       seen += 1;
+      if (OTHER_APP.has(prefix)) continue;
       assert.equal(prefix, manifest.name, `${rel} calls /${prefix}:100x… but the plugin is ${manifest.name}`);
     }
   }

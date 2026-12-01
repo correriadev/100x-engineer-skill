@@ -141,7 +141,8 @@ test('brief collects the asks, moment, how to run, history, tools and the findin
   const result = cli(['brief'], { cwd: box.project, env: box.env });
   assert.equal(result.code, 0, result.err);
   const text = fs.readFileSync(path.join(box.project, '.100x', 'review', 'brief.md'), 'utf8');
-  assert.match(text, /^# Review brief\. Glow/);
+  assert.match(text, /^# Review brief\n/);
+  assert.match(text, /Product name\. Glow/, 'the name is in the first quoted block, not in the heading above the rule');
   assert.match(text, /Make a thing that glows\./);
   assert.match(text, /- \[x\] a thing that glows/);
   assert.match(text, /- \[~\] print view \(dropped: out of scope\)/);

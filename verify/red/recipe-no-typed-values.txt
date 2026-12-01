@@ -1,0 +1,13 @@
+FAIL  redaction. fill kept a typed value: [{"fill":["#field-0","SECRET-0"]}]
+FAIL  redaction. goto fill kept a typed value: [{"goto":"/page-0"},{"fill":["#field-1","SECRET-1"]}]
+FAIL  redaction. click fill kept a typed value: [{"click":"#click-0"},{"fill":["#field-1","SECRET-1"]}]
+FAIL  redaction. tap fill kept a typed value: [{"tap":"#tap-0"},{"fill":["#field-1","SECRET-1"]}]
+FAIL  redaction. dblclick fill kept a typed value: [{"dblclick":"#dbl-0"},{"fill":["#field-1","SECRET-1"]}]
+FAIL  redaction. 570 more cases
+
+FAIL  redaction. fill named a failed step with its typed value: {"fill":["#field-0","SECRET-0"]}
+FAIL  redaction. type named a failed step with its typed value: {"type":"SECRET-0"}
+FAIL  redaction. goto fill named a failed step with its typed value: {"fill":["#field-1","SECRET-1"]}
+FAIL  redaction. goto type named a failed step with its typed value: {"type":"SECRET-1"}
+FAIL  redaction. click fill named a failed step with its typed value: {"fill":["#field-1","SECRET-1"]}
+FAIL  redaction. 1232 more cases

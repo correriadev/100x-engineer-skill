@@ -1,0 +1,9 @@
+Seeded defect in a throwaway copy of HEAD: plain keeps control characters other than a line break.
+Changed: scripts/plain.mjs
+Command: node verify/gates.check.mjs --only printed-text-from-outside-has-no-line-break
+Exit code: 1
+
+FAIL printed-text-from-outside-has-no-line-break: 852 of 1110 cases broke the property.
+FAIL   plain("\u0000") kept a line break or a control character: "\u0000"
+FAIL   plain("\u001b") kept a line break or a control character: "\u001b"
+FAIL   plain("\t") kept a line break or a control character: "\t"

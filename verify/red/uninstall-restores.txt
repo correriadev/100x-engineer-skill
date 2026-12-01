@@ -1,0 +1,13 @@
+Seeded defect in a throwaway copy of HEAD: uninstall keeps the copy.
+Changed: lib/package-copy.mjs
+Command: node verify/lifecycle.mjs --steps npx-v2,uninstall --depth 2 --property uninstall-restores
+Exit code: 1
+
+Install lifecycle. 2 steps (npx-v2, uninstall), every sequence of up to 2, 6 real steps run in 4.4 s, the result kept from 2026-11-27T19:27:49.880Z for these exact files (--fresh runs the search again).
+BOUNDED. Sequences stop at 2 steps, so a pass means no property broke in any of them, not that none can break in a longer one.
+  assumes one user on one machine, one install at a time (two at once is the lock, which a test covers)
+  assumes the package is this repo's own files in two versions, v1 and v2, and the clone is v1; both are laid out as npx lays them out
+  assumes no crash between the two renames of a swap (a test covers it)
+  assumes macOS or Linux paths, no Windows
+  assumes the owner changes nothing in the home folder while a step runs, and the folder run from stays empty
+FAIL  uninstall-restores. uninstall finished and left 224 files or links that are not its to give back: .100x/pkg/LICENSE, .100x/pkg/NOTICE.md, .100x/pkg/README.md and 221 more. After: npx-v2 > uninstall.

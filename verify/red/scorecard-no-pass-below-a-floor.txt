@@ -1,0 +1,9 @@
+Seeded defect in a throwaway copy of HEAD: judge accepts a score one point below its floor.
+Changed: scripts/scorecard-gate.mjs
+Command: node verify/gates.check.mjs --only scorecard-no-pass-below-a-floor
+Exit code: 1
+
+FAIL scorecard-no-pass-below-a-floor: 28 of 10752 cases broke the property.
+FAIL   overall 8, A undefined and again 10, B 9, C 8: judge says pass, expected fail
+FAIL   overall 8, A undefined and again 10, B 9, C 9: judge says pass, expected fail
+FAIL   overall 8, A undefined and again 10, B 9, C 10: judge says pass, expected fail

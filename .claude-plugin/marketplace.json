@@ -1,0 +1,17 @@
+{
+  "name": "100x-engineer-skill",
+  "description": "Marketplace for the 100x Engineer Skill plugin.",
+  "owner": {
+    "name": "DeadInternetStudios",
+    "url": "https://github.com/DeadInternetStudios"
+  },
+  "plugins": [
+    {
+      "name": "100x-engineer-skill",
+      "source": "./",
+      "version": "0.1.4",
+      "description": "Skills that plan the work before coding and verify it with tests and formal checks before calling it done, for Claude Code, Cursor and Codex.",
+      "license": "MIT"
+    }
+  ]
+}

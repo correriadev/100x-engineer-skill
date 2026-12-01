@@ -5,7 +5,7 @@ license: MIT
 compatibility: "Python 3.12+ with SQLite 3.37+ and Git. The 100x adapter needs Node 22+. C# parsing and browser checks use optional dependencies."
 metadata:
   author: "correriadev"
-  version: "0.1.1-workbench.1"
+  version: "0.1.4-workbench.1"
   repository: "https://github.com/correriadev/100x-engineer-skill"
 ---
 

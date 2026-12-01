@@ -1,0 +1,6 @@
+FAIL  shape. fill step 0 lost the selector of a fill
+FAIL  shape. goto fill step 1 lost the selector of a fill
+FAIL  shape. click fill step 1 lost the selector of a fill
+FAIL  shape. tap fill step 1 lost the selector of a fill
+FAIL  shape. dblclick fill step 1 lost the selector of a fill
+FAIL  shape. 612 more cases

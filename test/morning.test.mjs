@@ -5,8 +5,9 @@ import path from 'node:path';
 import test from 'node:test';
 import { pathToFileURL } from 'node:url';
 import { freePort, listening, startServer } from '../lib/morning-server.mjs';
+import { shellWord } from '../lib/paths.mjs';
 import { resolvePlaywright } from '../lib/playwright.mjs';
-import { browserSkip as skip, cli, noFileLinks, sandbox, symlink } from './helpers.mjs';
+import { assertCommandEnters, browserSkip as skip, cli, noFileLinks, sandbox, symlink } from './helpers.mjs';
 import { gradientPng } from './png.mjs';
 import { FINDINGS, makeProject, PNG, runJson } from './projects.mjs';
 
@@ -54,6 +55,28 @@ test('morning ranks best verdict first, escapes text and writes a static gallery
   assert.doesNotMatch(html, /<script>alert/);
   assert.match(html, /&lt;script&gt;alert\(1\)&lt;\/script&gt;/);
   assert.match(html, /data-copy="cd [^"]*ship-one &amp;&amp; npm run dev"/);
+  box.cleanup();
+});
+
+test('the terminal ranking quotes a run folder with a space', () => {
+  const box = sandbox();
+  const [root] = finishedRuns(box, [['run folder', {}]]);
+  const result = cli(['morning', '--all'], { env: box.env });
+  assert.equal(result.code, 0, result.err + result.out);
+  assert.ok(result.out.includes(`   run    cd ${shellWord(root)} && npm run dev`));
+  box.cleanup();
+});
+
+test('a gallery card quotes a run folder with a space and an apostrophe', () => {
+  const box = sandbox();
+  const [root] = finishedRuns(box, [["My App's", {}]]);
+  rewriteRegistry(box, (row) => {
+    row.runCmd = 'pwd';
+  });
+  const result = cli(['morning', '--all'], { env: box.env });
+  assert.equal(result.code, 0, result.err + result.out);
+  const page = galleryHtml(box);
+  assertCommandEnters(page, root);
   box.cleanup();
 });
 

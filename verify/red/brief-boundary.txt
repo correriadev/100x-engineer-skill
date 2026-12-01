@@ -1,0 +1,30 @@
+Seeded defect in a throwaway copy of HEAD: the review brief no longer carries the rule about who gives orders.
+FAIL  the review brief puts its own rule first and keeps every line of project text inside a block it cannot close (4088.368583ms)
+✔ a round after the first quotes the builder's answers in a block too (7182.298875ms)
+✔ the judge tasks and the night child task carry the boundary before they point at any project file (0.870542ms)
+ℹ tests 3
+ℹ suites 0
+ℹ pass 2
+ℹ fail 1
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 13047.546333
+
+FAIL  failing tests:
+
+test at test/trust.test.mjs:38:1
+FAIL  the review brief puts its own rule first and keeps every line of project text inside a block it cannot close (4088.368583ms)
+  AssertionError [ERR_ASSERTION]: it says the whole rule
+      at TestContext.<anonymous> (file:///private/tmp/red/test/trust.test.mjs:45:10)
+      at Test.runInAsyncScope (node:async_hooks:226:14)
+      at Test.run (node:internal/test_runner/test:1402:25)
+      at Test.start (node:internal/test_runner/test:1262:17)
+      at startSubtestAfterBootstrap (node:internal/test_runner/harness:387:17) {
+    generatedMessage: false,
+    code: 'ERR_ASSERTION',
+    actual: false,
+    expected: true,
+    operator: '==',
+    diff: 'simple'
+  }

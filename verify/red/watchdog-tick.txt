@@ -1,0 +1,8 @@
+Seeded defect in a throwaway copy of HEAD: the tick no longer tells the thread to delete the task after the end.
+FAIL tick. mode schedule, clock none, night open: the tick does not say to delete the task after the end
+FAIL tick. mode schedule, clock running, night none: the tick does not say to delete the task after the end
+FAIL tick. mode schedule, clock running, night open: the tick does not say to delete the task after the end
+FAIL tick. mode schedule, clock running, night ended: the tick does not say to delete the task after the end
+FAIL tick. mode schedule, clock running, night past: the tick does not say to delete the task after the end
+FAIL tick. mode schedule, clock running, night unreadable: the tick does not say to delete the task after the end
+FAIL tick. mode schedule, clock passed, night open: the tick does not say to delete the task after the end

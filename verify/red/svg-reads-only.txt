@@ -1,0 +1,2 @@
+Seeded defect in a throwaway copy of HEAD: the check leaves a file behind in the folder it was asked to read.
+FAIL readonly. the script changed the folder it was asked to read

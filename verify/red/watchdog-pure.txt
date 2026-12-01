@@ -1,0 +1,22 @@
+Seeded defect in a throwaway copy of HEAD: the gate writes a file in the run folder each time it is asked.
+FAIL pure. mode schedule, clock none, night none: the gate or the tick wrote or removed a file
+FAIL pure. mode schedule, clock none, night open: the gate or the tick wrote or removed a file
+FAIL pure. mode schedule, clock none, night ended: the gate or the tick wrote or removed a file
+FAIL pure. mode schedule, clock none, night past: the gate or the tick wrote or removed a file
+FAIL pure. mode schedule, clock none, night unreadable: the gate or the tick wrote or removed a file
+FAIL pure. mode schedule, clock running, night none: the gate or the tick wrote or removed a file
+FAIL pure. mode schedule, clock running, night open: the gate or the tick wrote or removed a file
+FAIL pure. mode schedule, clock running, night ended: the gate or the tick wrote or removed a file
+FAIL pure. mode schedule, clock running, night past: the gate or the tick wrote or removed a file
+FAIL pure. mode schedule, clock running, night unreadable: the gate or the tick wrote or removed a file
+FAIL pure. mode schedule, clock passed, night none: the gate or the tick wrote or removed a file
+FAIL pure. mode schedule, clock passed, night open: the gate or the tick wrote or removed a file
+FAIL pure. mode schedule, clock passed, night ended: the gate or the tick wrote or removed a file
+FAIL pure. mode schedule, clock passed, night past: the gate or the tick wrote or removed a file
+FAIL pure. mode schedule, clock passed, night unreadable: the gate or the tick wrote or removed a file
+FAIL pure. mode schedule, clock damaged, night none: the gate or the tick wrote or removed a file
+FAIL pure. mode schedule, clock damaged, night open: the gate or the tick wrote or removed a file
+FAIL pure. mode schedule, clock damaged, night ended: the gate or the tick wrote or removed a file
+FAIL pure. mode schedule, clock damaged, night past: the gate or the tick wrote or removed a file
+FAIL pure. mode schedule, clock damaged, night unreadable: the gate or the tick wrote or removed a file
+FAIL more. 5 more failing states

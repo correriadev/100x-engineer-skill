@@ -22,7 +22,9 @@
 ### No more "almost works" agentic coding
 
 [![ci](https://github.com/correriadev/100x-engineer-skill/actions/workflows/ci.yml/badge.svg?branch=main)](https://github.com/correriadev/100x-engineer-skill/actions/workflows/ci.yml)
-[![upstream release: 0.1.1](docs/img/badges/release.svg)](https://github.com/DeadInternetStudios/100x-engineer-skill/releases)
+[![Upstream OpenSSF Scorecard](https://api.scorecard.dev/projects/github.com/DeadInternetStudios/100x-engineer-skill/badge)](https://scorecard.dev/viewer/?uri=github.com/DeadInternetStudios/100x-engineer-skill)
+[![Upstream CodeRabbit reviews](https://img.shields.io/coderabbit/prs/github/DeadInternetStudios/100x-engineer-skill?labelColor=171717&color=FF570A&label=CodeRabbit+reviews)](https://coderabbit.ai)
+[![upstream release: 0.1.4](docs/img/badges/release.svg)](https://github.com/DeadInternetStudios/100x-engineer-skill/releases)
 [![node: ≥ 22](docs/img/badges/node.svg)](https://nodejs.org/)
 [![license: MIT](docs/img/badges/license.svg)](LICENSE)
 ![status: beta](docs/img/badges/status.svg)
@@ -52,7 +54,7 @@ It can model selected properties and check integration behavior where suitable e
 
 <p align="center"><b>136B tokens in 30 days · 1 engineer · Serious projects · Over 1,000 PRs · $250k cache savings</b></p>
 
-It is an open-source skill for Claude Code, Cursor and Codex. Give it one job, like adding a feature to your app or building a small app from scratch. It plans the work, builds it, polishes it and tests the part that matters most. A second AI model reviews it. You get a report with screenshots, test results and anything still open.
+It is an open-source skill for Claude Code, Cursor, Codex and Pi. Give it one job, like adding a feature to your app or building a small app from scratch. It plans the work, builds it, polishes it and tests the part that matters most. A second AI model reviews it. You get a report with screenshots, test results and anything still open.
 
 <p align="center">
   <a href="#install"><img src="docs/img/banners/install.png" width="760" alt="Install: two commands, then /100x-setup. Claude Code, Cursor or Codex, Node 22 or newer."></a>
@@ -352,7 +354,7 @@ built with 100x assistance
 
 ## Install
 
-You need Claude Code, Cursor or Codex, and Node.js 22 or newer.
+You need Claude Code, Cursor, Codex or Pi, and Node.js 22 or newer.
 
 **1. Install the tool and the skills**
 
@@ -374,7 +376,7 @@ It asks which plan you're on (Claude Pro, Max or Ultra, or OpenAI Go, Plus or Pr
 /100x Let me compare any stock with the S&P 500 in my stock market research app
 ```
 
-Claude Code and Cursor start a skill with `/`. Codex uses `$`, as in `$100x-setup` and `$100x`. Use `/100x-overnight` when you're leaving for the night, or `/100x-mockup` for a first look.
+Claude Code and Cursor start a skill with `/`. Codex uses `$`, as in `$100x-setup` and `$100x`, and Pi uses `/skill:`, as in `/skill:100x-setup` and `/skill:100x`. Use `/100x-overnight` when you're leaving for the night, or `/100x-mockup` for a first look.
 
 ### Other ways to install
 
@@ -461,6 +463,7 @@ Give it a clock and it keeps working in rounds until the time is up. Each round 
 | [CLI and file layout](docs/cli.md) | every `100x` command, and where files live |
 | [Inside the skills, verifying](docs/contributing.md) | how the repo is laid out, and how to test it |
 | [Design notes](docs/design.md) | why 100x works this way |
+| [Security](SECURITY.md) | how to report a problem, what the tool touches on your machine, how to check a release |
 
 ## Contributing
 

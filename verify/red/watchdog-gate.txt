@@ -1,0 +1,27 @@
+Seeded defect in a throwaway copy of HEAD: the damaged-clock refusal is removed from watchdogEnd, so a clock file that cannot be read stops mattering when a night is open.
+FAIL gate. mode schedule, clock damaged, night none: the refusal does not name the way out: No clock is set and no night is running, so the owner has given no end time for a scheduled task. A watchdog needs an en
+FAIL gate. mode schedule, clock damaged, night open: watchdogEnd said yes, the rule says no
+FAIL gate. mode schedule, clock damaged, night ended: the refusal does not name the way out: No clock is set and no night is running, so the owner has given no end time for a scheduled task. A watchdog needs an en
+FAIL gate. mode schedule, clock damaged, night past: the refusal does not name the way out: No clock is set and no night is running, so the owner has given no end time for a scheduled task. A watchdog needs an en
+FAIL gate. mode schedule, clock damaged, night unreadable: the refusal does not name the way out: No clock is set and no night is running, so the owner has given no end time for a scheduled task. A watchdog needs an en
+FAIL gate. mode schedule, clock no-deadline, night none: the refusal does not name the way out: No clock is set and no night is running, so the owner has given no end time for a scheduled task. A watchdog needs an en
+FAIL gate. mode schedule, clock no-deadline, night open: watchdogEnd said yes, the rule says no
+FAIL gate. mode schedule, clock no-deadline, night ended: the refusal does not name the way out: No clock is set and no night is running, so the owner has given no end time for a scheduled task. A watchdog needs an en
+FAIL gate. mode schedule, clock no-deadline, night past: the refusal does not name the way out: No clock is set and no night is running, so the owner has given no end time for a scheduled task. A watchdog needs an en
+FAIL gate. mode schedule, clock no-deadline, night unreadable: the refusal does not name the way out: No clock is set and no night is running, so the owner has given no end time for a scheduled task. A watchdog needs an en
+
+Second red run, after the property attack. The defect is the gate as it was at the last commit: a fill clock that the owner stopped early still gave an end.
+FAIL gate. mode schedule, clock stopped, night none: watchdogEnd said yes, the rule says no
+FAIL gate. mode schedule, clock stopped, night open: the end is 2026-11-30T00:00:00.000Z, the rule says 2026-11-30T03:00:00.000Z
+FAIL gate. mode schedule, clock stopped, night open: the end was set by "the clock"
+FAIL gate. mode schedule, clock stopped, night ended: watchdogEnd said yes, the rule says no
+FAIL gate. mode schedule, clock stopped, night past: watchdogEnd said yes, the rule says no
+FAIL gate. mode schedule, clock stopped, night unreadable: watchdogEnd said yes, the rule says no
+
+Third run, after the code round of review. The defect is the gate as it was at the last commit: a clock or a night that ends 8 days away still gave an end.
+FAIL gate. mode schedule, clock none, night far: watchdogEnd said yes, the rule says no
+FAIL gate. mode schedule, clock far, night none: watchdogEnd said yes, the rule says no
+FAIL gate. mode schedule, clock far, night open: the end is 2026-12-07T22:00:00.000Z, the rule says 2026-11-30T03:00:00.000Z
+FAIL gate. mode schedule, clock far, night open: the end was set by "the clock"
+FAIL gate. mode schedule, clock far, night far: watchdogEnd said yes, the rule says no
+FAIL gate. mode schedule, clock far, night ended: watchdogEnd said yes, the rule says no

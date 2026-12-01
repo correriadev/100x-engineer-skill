@@ -1,0 +1,68 @@
+name: audit-status
+
+# What skills.sh says today about this repository's skills (Gen Agent Trust Hub, Socket, Snyk), and the Scorecard result published for
+# main. It is a live status, not a test of the commit: a scan that skills.sh has not run again yet, or that Scorecard has not published, is
+# not a failure of any push. So this workflow never runs on a pull request, and `ci-green` does not wait for it.
+# It writes three badge files to the `badges` branch for the README, and it is the only job in the repository with `contents: write`.
+on:
+  schedule:
+    - cron: '17 5 * * *'
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+permissions: {}
+
+concurrency:
+  group: audit-status
+  cancel-in-progress: false
+
+jobs:
+  audit:
+    if: github.repository == 'DeadInternetStudios/100x-engineer-skill'
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    permissions:
+      contents: write
+    steps:
+      # Full history, because the age of an audit is judged against the last commit that touched the skill.
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4.4.0
+        with:
+          fetch-depth: 0
+          persist-credentials: false
+      - uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020 # v4
+        with:
+          node-version: 22
+      - name: Read the skills.sh audits and write the badge files
+        id: audit
+        continue-on-error: true
+        run: node scripts/audit-status.mjs --badges "$RUNNER_TEMP/badges"
+      # Exit 2 of the step above means the audits could not be read, and then no file was written and nothing is published.
+      - name: Publish the badge files to the badges branch
+        if: ${{ !cancelled() }}
+        env:
+          GITHUB_TOKEN: ${{ github.token }}
+        run: |
+          if [ ! -f "$RUNNER_TEMP/badges/ath.json" ]; then
+            echo "No badge files were written, so nothing is published." | tee -a "$GITHUB_STEP_SUMMARY"
+            exit 0
+          fi
+          git remote set-url origin "https://x-access-token:${GITHUB_TOKEN}@github.com/${GITHUB_REPOSITORY}.git"
+          node scripts/publish-badges.mjs "$RUNNER_TEMP/badges"
+      - name: Fail when the audits are not what the policy asks
+        if: ${{ !cancelled() && steps.audit.outcome == 'failure' }}
+        run: |
+          echo "::error title=skills.sh audits::The audit step failed. Its output is above and in the job summary."
+          exit 1
+      # Exit 4 is "nothing published yet", which is the state until the scorecard workflow has run on main once. It is a warning, not a pass.
+      - name: Scorecard result published for main
+        if: ${{ !cancelled() }}
+        run: |
+          code=0
+          node scripts/scorecard-gate.mjs --mode remote || code=$?
+          if [ "$code" -eq 4 ]; then
+            echo "::warning title=Scorecard::No result is published yet. It appears after the scorecard workflow has run on main."
+            echo "Scorecard: no published result yet." >> "$GITHUB_STEP_SUMMARY"
+            exit 0
+          fi
+          exit "$code"

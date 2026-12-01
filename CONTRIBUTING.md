@@ -4,6 +4,8 @@ Thanks for helping. Bug reports, fixes, new checks, clearer docs and translation
 
 ## Report a bug
 
+A security problem is not a bug report. Do not open a public issue for it. [SECURITY.md](SECURITY.md) says how to report it privately.
+
 [Open an issue](https://github.com/DeadInternetStudios/100x-engineer-skill/issues/new) and include:
 
 - the line you typed, for example `/100x Let me compare any stock with the S&P 500`
@@ -62,6 +64,8 @@ More detail: [inside the skills, and verifying the repo](docs/contributing.md), 
 - Each skill's license and metadata come from `package.json`. After you change them, run `npm run stamp`.
 - `plugins/100x/` matches `skills/`, `package.json`, `LICENSE` and `NOTICE.md`, and keeps to the plugin directory's limits. After you change any of them, run `npm run plugin`.
 - The report picture in the README is drawn from the current report page. If you change the report, the test failure tells you how to redraw it.
+
+- `skill-lint`, the Scorecard floors, the CodeRabbit gate and the `ci-green` job each have tests with planted failures. What each check proves is in [Inside the skills, and verifying the repo](docs/contributing.md#the-trust-checks). Require `ci-green` in branch protection, and nothing else.
 
 Two rules no test checks:
 

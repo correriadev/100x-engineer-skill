@@ -1,0 +1,7 @@
+The defect is skills/100x/assets/asset-check.mjs as it was on 5d5a18a (a root name is accepted when the read window ends inside it): a root named svgx cut to svg at the edge opens, and a name cut at the edge is called svg.
+FAIL  the asset check reads the window to its last byte: a root name that ends inside it opens, one the window cuts through or that starts at the edge is not judged
+FAIL  opens. 1 of 6. starts-at-edge.svg shows no element in its first 16 KB, which is as far as this check reads, so it was not judged
+ℹ tests 1
+ℹ pass 0
+ℹ fail 1
+Earlier red run, on the window cut from 16384 to 16000 bytes: the earlier version of this test failed.

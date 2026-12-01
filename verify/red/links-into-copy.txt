@@ -1,0 +1,13 @@
+Seeded defect in a throwaway copy of HEAD: install never copies the package out of npm's npx folder, so every link points into it.
+Changed: lib/commands/install.mjs
+Command: node verify/lifecycle.mjs --steps npx-v1,copy,wipe --depth 2 --property links-into-copy
+Exit code: 1
+
+Install lifecycle. 3 steps (npx-v1, copy, wipe), every sequence of up to 2, 12 real steps run in 4.5 s, the result kept from 2026-11-27T19:27:31.316Z for these exact files (--fresh runs the search again).
+BOUNDED. Sequences stop at 2 steps, so a pass means no property broke in any of them, not that none can break in a longer one.
+  assumes one user on one machine, one install at a time (two at once is the lock, which a test covers)
+  assumes the package is this repo's own files in two versions, v1 and v2, and the clone is v1; both are laid out as npx lays them out
+  assumes no crash between the two renames of a swap (a test covers it)
+  assumes macOS or Linux paths, no Windows
+  assumes the owner changes nothing in the home folder while a step runs, and the folder run from stays empty
+FAIL  links-into-copy. npx-v1 finished and 16 links do not point into pkg: ~/.100x/bin/100x, ~/.local/bin/100x, ~/.agents/skills/100x and 13 more. After: npx-v1. 11 more.
