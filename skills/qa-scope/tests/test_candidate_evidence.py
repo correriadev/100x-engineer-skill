@@ -252,7 +252,7 @@ class CandidateEvidence(unittest.TestCase):
         preflight = subprocess.run([sys.executable, '-B', str(EXECUTOR), str(folder), 'preflight', 'T1'],
                                    capture_output=True, text=True)
         self.assertEqual(preflight.returncode, 0, preflight.stderr)
-        self.assertEqual(json.loads(preflight.stdout)['effective_project_path'], str(moved))
+        self.assertEqual(json.loads(preflight.stdout)['effective_project_path'], str(moved.resolve()))
         no_environment = invoke('summary', '--project-root', str(moved))
         self.assertEqual(json.loads(no_environment.stdout)['status'], 'INCONCLUSIVE')
         (moved / '.100x/evidence/result.json').write_text('{"dispatch_count": 1}', encoding='utf-8')

@@ -52,7 +52,7 @@ class AcceptanceLinks(unittest.TestCase):
         for text in ('- **A1** — Payment succeeds.\nR1 Duplicate.\n',
                      '| A1 | Payment succeeds. |\n| R1 | Duplicate. |\n'):
             with self.subTest(scope=text):
-                (self.folder / 'SCOPE.md').write_text(text)
+                (self.folder / 'SCOPE.md').write_bytes(text.encode('utf-8'))
                 result = self.call(QA, 'qa-plan', '--expect', 'absent', payload=self.contract('A1'))
                 self.assertEqual(result.returncode, 0, result.stderr)
                 (self.folder / 'qa.json').unlink()
@@ -79,12 +79,14 @@ class AcceptanceLinks(unittest.TestCase):
                 (self.folder / 'qa.json').unlink()
 
         scope_path = self.folder / 'SCOPE.md'
-        rendered_scope = scope_path.read_text()
-        scope_path.write_text(rendered_scope.replace('**A-CANCEL —', '**A-OTHER —'))
+        rendered_scope = scope_path.read_bytes()
+        original_criterion = '**A-CANCEL —'.encode('utf-8')
+        self.assertIn(original_criterion, rendered_scope)
+        scope_path.write_bytes(rendered_scope.replace(original_criterion, '**A-OTHER —'.encode('utf-8')))
         altered = self.call(QA, 'qa-plan', '--expect', 'absent', payload=self.contract('A-CANCEL'))
         self.assertNotEqual(altered.returncode, 0)
         self.assertFalse((self.folder / 'qa.json').exists())
-        scope_path.write_text(rendered_scope)
+        scope_path.write_bytes(rendered_scope)
 
         applied = self.call(PLANNER, 'apply', '--expect', '1', payload=dict(
             request_id='revision', reason='Change the specification',
